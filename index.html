@@ -14,34 +14,79 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Linktree Personal</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="style.css">
-    <style>
-        body {
-            background: linear-gradient(to right, #04d6cc, #52138d);
-            min-height: 100vh;
-            margin: 0;
-        }
-    </style>
+    <meta name="theme-color" content="#52138d">
+    <title>Axón Therapy (@AXTherapy) — Guía Interactiva, Citas y Enlaces</title>
+    <meta name="description"
+        content="Conecta con Axón Therapy (@AXTherapy). Accede a nuestra guía interactiva, agenda tu cita por WhatsApp, consulta nuestra ubicación y síguenos en redes sociales.">
+
+    <!-- Open Graph / Vista previa al compartir por WhatsApp o QR -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Axón Therapy (@AXTherapy)">
+    <meta property="og:description"
+        content="Recover your body, recover your force. Curso interactivo, agenda de citas por WhatsApp, ubicación y redes oficiales.">
+    <meta property="og:url" content="https://rochanovski.github.io/AXTlinkTree/">
+    <meta property="og:image"
+        content="https://rochanovski.github.io/AXTlinkTree/assets/imgs/logo%20con%20letras%20negro.png">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="icon" type="image/png" href="assets/imgs/logo%20con%20letras%20negro.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
 
 <body>
-    <div class="container d-flex flex-column align-items-center justify-content-center min-vh-100">
-        <div class="profile-section text-center mb-4">
-            <img src="assets/imgs/logo con letras negro.png" alt="Foto de Perfil"
-                class="img-fluid rounded-circle mb-3 profile-img">
-            <h1 class="display-5 text-white">@AXTherapy</h1>
-            <p class="lead text-white-50" style="font-weight:500 ;">¡Bienvenido, te invito a conectar con nostros!<br> Recover your body, recover your force. </p>
+    <main class="hub-shell">
+        <div class="top-bar">
+            <button type="button" id="share-page-btn" class="share-btn" aria-label="Compartir o copiar enlace de Axón Therapy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="18" cy="5" r="3"></circle>
+                    <circle cx="6" cy="12" r="3"></circle>
+                    <circle cx="18" cy="19" r="3"></circle>
+                    <line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line>
+                    <line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line>
+                </svg>
+                <span>Compartir</span>
+            </button>
         </div>
 
-        <div id="links-container" class="d-grid gap-3 col-md-8 mx-auto">
-        </div>
-    </div>
+        <header class="brand-header">
+            <div class="logo-medallion">
+                <img src="assets/imgs/logo con letras negro.png"
+                    alt="Logo de Axón Therapy — Recover Your Body, Recover Your Force" class="brand-logo" width="128"
+                    height="129">
+            </div>
+            <h1 class="brand-title">Axón Therapy</h1>
+            <p class="brand-handle">@AXTherapy</p>
+            <p class="brand-bio">
+                ¡Bienvenido, te invitamos a conectar con nosotros!
+                <span class="brand-motto">Recover your body, recover your force.</span>
+            </p>
+        </header>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9Gkcq+fK+iys2C6u5J1X"
-        crossorigin="anonymous"></script>
-        <script src="script.js"></script>
+        <section id="course-container" aria-label="Curso destacado"></section>
+
+        <section class="links-section" aria-labelledby="heading-atencion">
+            <h2 id="heading-atencion" class="section-label">Atención y Consultorio</h2>
+            <div id="primary-links-container" class="primary-links-list"></div>
+        </section>
+
+        <section class="links-section" aria-labelledby="heading-redes">
+            <h2 id="heading-redes" class="section-label">Redes y Contacto</h2>
+            <div id="social-links-container" class="social-grid"></div>
+        </section>
+
+        <footer class="hub-footer">
+            Axón Therapy · Fisioterapia y Recuperación Deportiva
+        </footer>
+    </main>
+
+    <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+    <script src="script.js?v=2"></script>
 </body>
+
+</html>
