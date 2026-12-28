@@ -1,0 +1,2459 @@
+/* ==========================================================================
+   GUÍA INTERACTIVA DE SUPERVIVENCIA EN DOS RUEDAS · AXÓN THERAPY
+   Apple-Inspired Design System & Interactive Choreography (styles.css)
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces (OLED Obsidian & Machined Titanium) */
+  --bg-void: #000000;
+  --bg-canvas: #070709;
+  --bg-section-alt: #0c0c10;
+  --bg-card: rgba(24, 24, 29, 0.72);
+  --bg-card-solid: #16161b;
+  --bg-card-hover: rgba(32, 32, 39, 0.85);
+  --bg-subtle: rgba(255, 255, 255, 0.04);
+  --bg-subtle-hover: rgba(255, 255, 255, 0.075);
+  --bg-input: rgba(10, 10, 14, 0.85);
+  --bg-glass-nav: rgba(12, 12, 16, 0.74);
+
+  /* Hairline Specular Borders */
+  --border-hairline: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --shadow-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.11);
+  --shadow-elevated: 0 24px 60px -15px rgba(0, 0, 0, 0.75), 0 0 1px 1px rgba(255, 255, 255, 0.06);
+
+  /* Typography Tokens */
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1a6;
+  --text-tertiary: #6e6e73;
+  --text-inverse: #050507;
+
+  /* Apple System Accents (Curated, Harmonious, Zero Neon Cliché) */
+  --accent-amber: #ff9f0a;
+  --accent-flame: #ff453a;
+  --accent-cyan: #32ade6;
+  --accent-ice: #64d2ff;
+  --accent-crimson: #ff375f;
+  --accent-signal: #ffd60a;
+  --accent-emerald: #30d158;
+  --accent-coral: #ff6961;
+  --accent-gold: #e5c158;
+  --accent-teal: #2dd4bf;
+
+  /* Active Dynamic Theme Hue (Updated on Scroll) */
+  --theme-accent: #ff9f0a;
+  --theme-glow-a: rgba(255, 159, 10, 0.13);
+  --theme-glow-b: rgba(45, 212, 191, 0.08);
+
+  /* Typography Stacks */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Geometry & Motion Curves */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 34px;
+  --radius-pill: 999px;
+
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* ==========================================================================
+   1. RESET & BASE TYPOGRAPHY
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 112px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  line-height: 1.5;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(255, 159, 10, 0.3);
+  color: #ffffff;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   2. AMBIENT ATMOSPHERIC LIGHTING & SUBTLE ANODIZED GRAIN
+   ========================================================================== */
+.ambient-stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.9;
+  transition: background 1.2s var(--ease-apple), transform 1.4s var(--ease-apple);
+  will-change: background, transform;
+}
+
+.ambient-orb--primary {
+  width: 68vw;
+  height: 68vw;
+  max-width: 860px;
+  max-height: 860px;
+  top: -22%;
+  right: -12%;
+  background: radial-gradient(circle, var(--theme-glow-a) 0%, transparent 70%);
+}
+
+.ambient-orb--secondary {
+  width: 60vw;
+  height: 60vw;
+  max-width: 760px;
+  max-height: 760px;
+  bottom: -24%;
+  left: -14%;
+  background: radial-gradient(circle, var(--theme-glow-b) 0%, transparent 70%);
+}
+
+/* Subtle anodized aluminum micro-noise */
+.ambient-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.024;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.container--narrow {
+  max-width: 920px;
+}
+
+/* ==========================================================================
+   3. FLOATING APPLE GLASS HUD / NAVIGATION BAR
+   ========================================================================== */
+.hud-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg-glass-nav);
+  backdrop-filter: saturate(180%) blur(26px);
+  -webkit-backdrop-filter: saturate(180%) blur(26px);
+  border-bottom: 1px solid var(--border-hairline);
+  transition: background 0.35s var(--ease-apple);
+}
+
+.hud-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 12px 24px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #24242c, #121216);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-specular), 0 6px 16px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  transition: transform 0.3s var(--ease-spring), border-color 0.3s ease;
+}
+
+.brand-link:hover .brand-mark {
+  transform: scale(1.05);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.brand-sub {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* HUD Telemetry Capsule (Apple Watch Activity Ring Style) */
+.hud-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.xp-capsule {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 6px 14px 6px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-specular);
+}
+
+.xp-ring-wrap {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.xp-ring-svg {
+  width: 30px;
+  height: 30px;
+  transform: rotate(-90deg);
+}
+
+.xp-ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 3.2;
+}
+
+.xp-ring-fill {
+  fill: none;
+  stroke: url(#xpRingGrad);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 75.4;
+  stroke-dashoffset: 75.4;
+  transition: stroke-dashoffset 0.7s var(--ease-apple);
+}
+
+.xp-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 128px;
+}
+
+.xp-rank {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.xp-numbers {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sound Button */
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-specular);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: all 0.25s var(--ease-spring);
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  transform: scale(1.04);
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+.icon-btn.is-muted {
+  color: var(--text-tertiary);
+}
+
+/* Chapter Navigation Strip */
+.chapter-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 2px;
+}
+
+.chapter-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.chapter-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  transition: all 0.28s var(--ease-spring);
+  white-space: nowrap;
+}
+
+.chapter-pill:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.chapter-pill.is-active {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.14);
+  font-weight: 600;
+}
+
+.chapter-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.8;
+}
+
+.chapter-pill[data-chapter="modulo-1"] .chapter-dot { background: var(--accent-amber); }
+.chapter-pill[data-chapter="modulo-2"] .chapter-dot { background: var(--accent-cyan); }
+.chapter-pill[data-chapter="modulo-3"] .chapter-dot { background: var(--accent-crimson); }
+.chapter-pill[data-chapter="modulo-4"] .chapter-dot { background: var(--accent-emerald); }
+.chapter-pill[data-chapter="modulo-5"] .chapter-dot { background: var(--accent-coral); }
+.chapter-pill[data-chapter="modulo-6"] .chapter-dot { background: var(--accent-gold); }
+.chapter-pill[data-chapter="axon-therapy"] .chapter-dot { background: var(--accent-teal); }
+
+/* ==========================================================================
+   4. EDITORIAL TYPOGRAPHY & SECTION HEADERS (APPLE KEYNOTE STYLE)
+   ========================================================================== */
+.chapter-section {
+  padding: 104px 0;
+  border-bottom: 1px solid var(--border-hairline);
+  position: relative;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+  display: block;
+}
+
+.eyebrow--amber { color: var(--accent-amber); }
+.eyebrow--cyan { color: var(--accent-cyan); }
+.eyebrow--crimson { color: var(--accent-crimson); }
+.eyebrow--emerald { color: var(--accent-emerald); }
+.eyebrow--coral { color: var(--accent-coral); }
+.eyebrow--gold { color: var(--accent-gold); }
+.eyebrow--teal { color: var(--accent-teal); }
+
+.display-h1 {
+  font-size: clamp(2.35rem, 5vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: -0.042em;
+  line-height: 1.05;
+  color: var(--text-primary);
+}
+
+.display-h2 {
+  font-size: clamp(1.9rem, 3.8vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -0.036em;
+  line-height: 1.08;
+  color: var(--text-primary);
+}
+
+.tone-muted {
+  color: #7c7c84;
+}
+
+.lead-copy {
+  font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+  color: var(--text-secondary);
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  max-width: 650px;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 52px;
+}
+
+.xp-reward-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   5. HERO SECTION
+   ========================================================================== */
+.hero-section {
+  padding: 72px 0 96px;
+  border-bottom: 1px solid var(--border-hairline);
+  position: relative;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 52px;
+  align-items: center;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.forensic-quote {
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-specular);
+  position: relative;
+}
+
+.forensic-quote p {
+  font-size: 0.98rem;
+  color: #d6d6dc;
+  line-height: 1.6;
+  font-weight: 450;
+  letter-spacing: -0.008em;
+}
+
+.forensic-quote footer {
+  margin-top: 8px;
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-tertiary);
+  font-weight: 600;
+}
+
+.disclaimer-note {
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+  line-height: 1.5;
+}
+
+.disclaimer-note strong {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.btn-apple {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 26px;
+  border-radius: var(--radius-pill);
+  font-size: 0.93rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: transform 0.28s var(--ease-spring), background 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.btn-apple:active {
+  transform: scale(0.965);
+}
+
+.btn-apple--primary {
+  background: var(--text-primary);
+  color: var(--text-inverse);
+  box-shadow: 0 10px 28px rgba(255, 255, 255, 0.14);
+}
+
+.btn-apple--primary:hover {
+  background: #ffffff;
+  transform: translateY(-1px) scale(1.015);
+  box-shadow: 0 14px 34px rgba(255, 255, 255, 0.2);
+}
+
+.btn-apple--secondary {
+  background: rgba(255, 255, 255, 0.065);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-specular);
+}
+
+.btn-apple--secondary:hover {
+  background: rgba(255, 255, 255, 0.11);
+  transform: translateY(-1px);
+}
+
+.btn-apple--gold {
+  background: linear-gradient(180deg, #f3d474 0%, #d4ab39 100%);
+  color: #110d02;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 12px 30px rgba(229, 193, 88, 0.22);
+}
+
+.btn-apple--gold:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px) scale(1.01);
+}
+
+.btn-apple--teal {
+  background: linear-gradient(180deg, #4be3cf 0%, #1fb9a6 100%);
+  color: #031c19;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 12px 28px rgba(45, 212, 191, 0.2);
+}
+
+.btn-apple--teal:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px) scale(1.01);
+}
+
+/* Hero Visual Showcase Frame */
+.hero-stage {
+  background: linear-gradient(180deg, rgba(28, 28, 35, 0.85) 0%, rgba(16, 16, 20, 0.92) 100%);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xl);
+  padding: 22px;
+  box-shadow: var(--shadow-specular), var(--shadow-elevated);
+  transition: transform 0.5s var(--ease-apple);
+}
+
+.hero-artwork-frame {
+  border-radius: calc(var(--radius-xl) - 12px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: #090b10;
+}
+
+.hero-telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin-top: 18px;
+  background: var(--border-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+}
+
+.telemetry-cell {
+  background: rgba(14, 14, 18, 0.92);
+  padding: 14px 10px;
+  text-align: center;
+}
+
+.telemetry-val {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+}
+
+.telemetry-lbl {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+/* Animated road dash inside Hero SVG */
+@keyframes roadFlow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -104; }
+}
+
+.svg-road-flow {
+  animation: roadFlow 2.6s linear infinite;
+}
+
+/* ==========================================================================
+   6. SURFACES, METRIC MONOLITHS & EDITORIAL SPECS
+   ========================================================================== */
+.surface-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-specular), var(--shadow-elevated);
+}
+
+/* Module 1: Keynote Stat Monoliths */
+.metrics-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.metric-monolith {
+  padding: 32px 28px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgba(30, 30, 36, 0.7) 0%, rgba(18, 18, 22, 0.85) 100%);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-specular);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transition: transform 0.35s var(--ease-apple), border-color 0.35s ease;
+}
+
+.metric-monolith:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+}
+
+.metric-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.metric-number {
+  font-size: clamp(2.5rem, 4.2vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-unit {
+  color: var(--accent-amber);
+}
+
+.metric-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.metric-title {
+  font-size: 1.06rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.metric-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* Module 1 Split: Infrastructure Risks + Physics Simulator */
+.mod1-split {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 24px;
+  align-items: stretch;
+  margin-bottom: 32px;
+}
+
+.risk-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px;
+}
+
+.risk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.risk-item:first-child {
+  padding-top: 4px;
+}
+
+.risk-item:last-child {
+  border-bottom: none;
+  padding-bottom: 4px;
+}
+
+.risk-glyph {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 159, 10, 0.1);
+  border: 1px solid rgba(255, 159, 10, 0.22);
+  color: var(--accent-amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.risk-item h3 {
+  font-size: 0.98rem;
+  font-weight: 650;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+
+.risk-item p {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   7. INTERACTIVE PHYSICS SIMULATOR & SEGMENTED CONTROLS
+   ========================================================================== */
+.simulator-card {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.sim-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sim-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.sim-subtitle {
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+.sim-readout {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.sim-readout-val {
+  font-family: var(--font-mono);
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--accent-amber);
+}
+
+.sim-readout-lbl {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+  display: block;
+  margin-top: 4px;
+}
+
+/* Apple Tactile Range Slider */
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.slider-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.82rem;
+}
+
+.slider-label-row span:first-child {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.slider-live-val {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+input[type="range"].apple-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  margin: 10px 0 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].apple-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(255, 255, 255, 0.08);
+  transition: transform 0.2s var(--ease-spring), box-shadow 0.2s ease;
+}
+
+input[type="range"].apple-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65), 0 0 0 6px rgba(255, 255, 255, 0.14);
+}
+
+input[type="range"].apple-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s var(--ease-spring);
+}
+
+.slider-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+}
+
+/* Apple Segmented Control */
+.segmented-control {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--border-hairline);
+}
+
+.seg-btn {
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+  transition: all 0.28s var(--ease-spring);
+}
+
+.seg-btn:hover {
+  color: var(--text-primary);
+}
+
+.seg-btn.is-active {
+  background: rgba(255, 255, 255, 0.13);
+  color: var(--text-primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* Telemetry Braking Track */
+.brake-telemetry-box {
+  background: rgba(7, 7, 10, 0.8);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+
+.brake-ruler {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-tertiary);
+  margin-bottom: 10px;
+}
+
+.brake-lane {
+  position: relative;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.brake-bar-reaction {
+  height: 100%;
+  background: rgba(255, 214, 10, 0.32);
+  border-right: 1px dashed rgba(255, 214, 10, 0.75);
+  transition: width 0.45s var(--ease-apple);
+}
+
+.brake-bar-mech {
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255, 159, 10, 0.65) 0%, rgba(255, 69, 58, 0.88) 100%);
+  transition: width 0.45s var(--ease-apple);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+}
+
+.brake-marker-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 10px #ffffff;
+}
+
+.brake-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.legend-items {
+  display: flex;
+  gap: 14px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.car-equiv-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  min-height: 18px;
+  color: var(--text-tertiary);
+}
+
+.sim-caption {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: #d6d6dc;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   8. MINI-QUIZ EVALUATION CARDS
+   ========================================================================== */
+.quiz-card {
+  padding: 30px 32px;
+  background: linear-gradient(180deg, rgba(26, 26, 32, 0.82) 0%, rgba(16, 16, 20, 0.92) 100%);
+}
+
+.quiz-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.quiz-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+}
+
+.quiz-title {
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+}
+
+.quiz-question {
+  font-size: 0.98rem;
+  color: #e5e5ea;
+  margin-bottom: 20px;
+  line-height: 1.55;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.quiz-opt {
+  text-align: left;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-hairline);
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: #d6d6dc;
+  transition: all 0.25s var(--ease-spring);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quiz-opt:hover {
+  background: rgba(255, 255, 255, 0.075);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.quiz-opt-letter {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-tertiary);
+}
+
+.quiz-opt.is-correct {
+  background: rgba(48, 209, 88, 0.12);
+  border-color: rgba(48, 209, 88, 0.55);
+  color: #e8fcee;
+}
+
+.quiz-opt.is-correct .quiz-opt-letter {
+  color: var(--accent-emerald);
+}
+
+.quiz-opt.is-wrong {
+  background: rgba(255, 69, 58, 0.11);
+  border-color: rgba(255, 69, 58, 0.5);
+  color: #ffe8e6;
+}
+
+.quiz-opt.is-wrong .quiz-opt-letter {
+  color: var(--accent-flame);
+}
+
+.quiz-feedback {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  display: none;
+  animation: popReveal 0.32s var(--ease-spring) forwards;
+}
+
+.quiz-feedback.is-visible {
+  display: block;
+}
+
+.quiz-feedback.is-ok {
+  background: rgba(48, 209, 88, 0.1);
+  border: 1px solid rgba(48, 209, 88, 0.35);
+  color: #b7f7c8;
+}
+
+.quiz-feedback.is-fail {
+  background: rgba(255, 69, 58, 0.1);
+  border: 1px solid rgba(255, 69, 58, 0.35);
+  color: #ffc4bf;
+}
+
+/* ==========================================================================
+   9. MODULE 2: SCOOTER VS. URBAN BICYCLE (TECHNICAL BLUEPRINTS)
+   ========================================================================== */
+.vehicles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.vehicle-card {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  transition: transform 0.35s var(--ease-apple), border-color 0.35s ease, opacity 0.35s ease;
+}
+
+.vehicle-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-3px);
+}
+
+.vehicle-card.is-dimmed {
+  opacity: 0.48;
+  transform: scale(0.985);
+}
+
+.vehicle-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vehicle-kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent-cyan);
+}
+
+.vehicle-kicker--ice {
+  color: var(--accent-ice);
+}
+
+.vehicle-name {
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+.wheel-spec-pill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+}
+
+.blueprint-frame {
+  background: rgba(6, 8, 12, 0.88);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+
+.spec-rows {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.spec-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.spec-row strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.spec-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-top: 7px;
+  flex-shrink: 0;
+  background: var(--accent-cyan);
+}
+
+.spec-indicator--warn {
+  background: var(--accent-crimson);
+}
+
+.spec-indicator--amber {
+  background: var(--accent-amber);
+}
+
+/* ==========================================================================
+   10. MODULE 3: 3 FORENSIC AXIOMS (TACTICAL STAGE)
+   ========================================================================== */
+.axiom-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 6px;
+  border-radius: 18px;
+  background: rgba(14, 14, 18, 0.88);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 24px;
+}
+
+.axiom-tab-btn {
+  padding: 14px 16px;
+  border-radius: 13px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  transition: all 0.3s var(--ease-spring);
+}
+
+.axiom-tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.axiom-tab-btn.is-active {
+  background: rgba(255, 255, 255, 0.11);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-specular), 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+.axiom-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-crimson);
+}
+
+.axiom-panel {
+  display: none;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: 32px;
+  align-items: center;
+  padding: 34px;
+  margin-bottom: 32px;
+  animation: popReveal 0.38s var(--ease-apple) forwards;
+}
+
+.axiom-panel.is-active {
+  display: grid;
+}
+
+.axiom-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.axiom-title {
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  color: var(--text-primary);
+}
+
+.axiom-points {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.axiom-point {
+  padding: 15px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.032);
+  border: 1px solid var(--border-hairline);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.axiom-point strong {
+  color: var(--text-primary);
+  font-weight: 650;
+}
+
+.axiom-diagram-box {
+  background: rgba(7, 8, 12, 0.92);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.rail-sim-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.angle-status-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+}
+
+.angle-status-pill--safe {
+  background: rgba(48, 209, 88, 0.16);
+  color: var(--accent-emerald);
+}
+
+.angle-status-pill--warn {
+  background: rgba(255, 159, 10, 0.18);
+  color: var(--accent-amber);
+}
+
+.angle-status-pill--danger {
+  background: rgba(255, 55, 95, 0.2);
+  color: var(--accent-crimson);
+}
+
+/* ==========================================================================
+   11. MODULE 4: CHECKLIST M.E.C.A. & 60s CHRONOMETER
+   ========================================================================== */
+.timer-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.timer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(48, 209, 88, 0.14);
+  border: 1px solid rgba(48, 209, 88, 0.38);
+  color: #b7f7c8;
+  font-size: 0.84rem;
+  font-weight: 650;
+  transition: all 0.25s var(--ease-spring);
+}
+
+.timer-btn:hover {
+  background: rgba(48, 209, 88, 0.22);
+  transform: translateY(-1px);
+}
+
+.timer-btn.is-running {
+  background: rgba(255, 159, 10, 0.16);
+  border-color: rgba(255, 159, 10, 0.45);
+  color: #ffd89b;
+}
+
+.meca-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.meca-card {
+  text-align: left;
+  padding: 24px 26px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-specular);
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  transition: all 0.28s var(--ease-spring);
+}
+
+.meca-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.meca-card.is-checked {
+  background: linear-gradient(180deg, rgba(48, 209, 88, 0.11) 0%, rgba(16, 28, 20, 0.82) 100%);
+  border-color: rgba(48, 209, 88, 0.48);
+}
+
+.meca-letter {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--accent-emerald);
+  flex-shrink: 0;
+  transition: all 0.28s var(--ease-spring);
+}
+
+.meca-card.is-checked .meca-letter {
+  background: var(--accent-emerald);
+  border-color: var(--accent-emerald);
+  color: #031a09;
+  transform: scale(1.04);
+}
+
+.meca-body {
+  flex: 1;
+}
+
+.meca-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.meca-title {
+  font-size: 1.04rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.meca-state {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--text-tertiary);
+}
+
+.meca-card.is-checked .meca-state {
+  background: rgba(48, 209, 88, 0.2);
+  color: #8bf0a6;
+}
+
+.meca-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.meca-desc strong {
+  color: var(--text-primary);
+}
+
+.meca-banner {
+  display: none;
+  margin-top: 22px;
+  padding: 22px 26px;
+  border-radius: var(--radius-lg);
+  background: rgba(48, 209, 88, 0.11);
+  border: 1px solid rgba(48, 209, 88, 0.42);
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  animation: popReveal 0.35s var(--ease-spring) forwards;
+}
+
+.meca-banner.is-visible {
+  display: flex;
+}
+
+/* ==========================================================================
+   12. MODULE 5: PERICIAL SELF-ASSESSMENT
+   ========================================================================== */
+.pericial-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pericial-row {
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.pericial-q {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.pericial-idx {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: rgba(255, 105, 97, 0.12);
+  border: 1px solid rgba(255, 105, 97, 0.28);
+  color: var(--accent-coral);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.pericial-q p {
+  font-size: 0.96rem;
+  color: var(--text-primary);
+  line-height: 1.55;
+}
+
+.pericial-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pericial-choice {
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-hairline);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 0.25s var(--ease-spring);
+}
+
+.pericial-choice:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.pericial-choice.is-yes {
+  background: var(--accent-emerald);
+  border-color: var(--accent-emerald);
+  color: #041d0a;
+}
+
+.pericial-choice.is-no {
+  background: var(--accent-flame);
+  border-color: var(--accent-flame);
+  color: #ffffff;
+}
+
+.pericial-verdict {
+  display: none;
+  margin-top: 24px;
+  padding: 28px 32px;
+  border-radius: var(--radius-lg);
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  animation: popReveal 0.36s var(--ease-spring) forwards;
+}
+
+.pericial-verdict.is-visible {
+  display: flex;
+}
+
+.pericial-verdict--risk {
+  background: rgba(255, 69, 58, 0.1);
+  border: 1px solid rgba(255, 69, 58, 0.42);
+}
+
+.pericial-verdict--ok {
+  background: rgba(48, 209, 88, 0.1);
+  border: 1px solid rgba(48, 209, 88, 0.42);
+}
+
+/* ==========================================================================
+   13. MODULE 6: PROMO 2x$1,000 + APPLE WALLET DIGITAL QR PASS
+   ========================================================================== */
+.promo-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 26px;
+  align-items: stretch;
+}
+
+.offer-showcase {
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 26px;
+  background: linear-gradient(165deg, rgba(38, 33, 20, 0.72) 0%, rgba(18, 18, 23, 0.92) 60%);
+  border: 1px solid rgba(229, 193, 88, 0.28);
+}
+
+.offer-badges {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.badge-gold {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(229, 193, 88, 0.18);
+  color: var(--accent-gold);
+  border: 1px solid rgba(229, 193, 88, 0.35);
+}
+
+.badge-save {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(48, 209, 88, 0.14);
+  color: #8bf0a6;
+}
+
+.offer-headline {
+  font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: var(--text-primary);
+}
+
+.price-comparison {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid var(--border-hairline);
+}
+
+.price-old-lbl,
+.price-new-lbl {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-weight: 600;
+  color: var(--text-tertiary);
+}
+
+.price-new-lbl {
+  color: var(--accent-gold);
+}
+
+.price-old-val {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: line-through;
+  margin-top: 2px;
+}
+
+.price-new-val {
+  font-size: 1.95rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.price-sub {
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+
+.benefit-checks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.benefit-checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.benefit-checks li svg {
+  color: var(--accent-gold);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.transparency-foot {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-hairline);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* QR Form & Apple Wallet Pass Panel */
+.pass-generator-card {
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.apple-input,
+.apple-textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.apple-input::placeholder,
+.apple-textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+.apple-input:focus,
+.apple-textarea:focus {
+  outline: none;
+  border-color: rgba(229, 193, 88, 0.65);
+  box-shadow: 0 0 0 3px rgba(229, 193, 88, 0.14);
+}
+
+/* Apple Wallet Pass Ticket */
+.wallet-pass {
+  display: none;
+  position: relative;
+  border-radius: 24px;
+  background: linear-gradient(155deg, #1b1f26 0%, #0f1116 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  animation: popReveal 0.4s var(--ease-spring) forwards;
+}
+
+.wallet-pass.is-visible {
+  display: block;
+}
+
+.wallet-pass-top {
+  padding: 20px 24px 16px;
+  background: linear-gradient(90deg, rgba(229, 193, 88, 0.14) 0%, rgba(45, 212, 191, 0.12) 100%);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wallet-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.wallet-status {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(48, 209, 88, 0.18);
+  color: #8bf0a6;
+}
+
+.wallet-pass-body {
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.qr-frame {
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+#qr-canvas-container {
+  width: 164px;
+  height: 164px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#qr-canvas-container img,
+#qr-canvas-container canvas {
+  width: 164px !important;
+  height: 164px !important;
+}
+
+.qr-folio-code {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #0b0d12;
+}
+
+.wallet-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wallet-holder-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.wallet-meta-text {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.wallet-sync-note {
+  font-size: 0.74rem;
+  color: var(--accent-teal);
+  line-height: 1.45;
+}
+
+.wallet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.btn-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+  transition: all 0.22s var(--ease-spring);
+}
+
+.btn-chip:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-1px);
+}
+
+.btn-chip--accent {
+  background: var(--accent-teal);
+  border-color: var(--accent-teal);
+  color: #031c19;
+}
+
+.btn-chip--accent:hover {
+  background: #4ce3cf;
+}
+
+/* ==========================================================================
+   14. SPECIAL SECTION: AXÓN THERAPY REVIEWS & RATING
+   ========================================================================== */
+.review-monolith {
+  padding: 52px 44px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(22, 34, 36, 0.72) 0%, rgba(14, 15, 19, 0.94) 100%);
+  border: 1px solid rgba(45, 212, 191, 0.24);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-specular), var(--shadow-elevated);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+
+.axon-emblem {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(45, 212, 191, 0.22), rgba(50, 173, 230, 0.12));
+  border: 1px solid rgba(45, 212, 191, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-teal);
+  box-shadow: 0 14px 34px rgba(45, 212, 191, 0.15);
+}
+
+.review-box {
+  width: 100%;
+  max-width: 620px;
+  background: rgba(8, 10, 14, 0.68);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.stars-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.star-btn {
+  color: var(--accent-gold);
+  padding: 4px;
+  transition: transform 0.22s var(--ease-spring), color 0.2s ease;
+}
+
+.star-btn:hover {
+  transform: scale(1.22);
+}
+
+.star-btn.is-inactive {
+  color: rgba(255, 255, 255, 0.16);
+}
+
+.star-caption {
+  font-size: 0.82rem;
+  color: #a9f3e8;
+  font-weight: 500;
+}
+
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.review-footer-bar {
+  width: 100%;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.text-link-btn {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.text-link-btn:hover {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   15. FOOTER & STAFF ADMIN MODAL
+   ========================================================================== */
+.site-footer {
+  padding: 44px 24px 56px;
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: 0.78rem;
+}
+
+.footer-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.staff-trigger-btn {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+  font-size: 0.73rem;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.staff-trigger-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+}
+
+/* Modal Backdrop & Sheet */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.is-open {
+  display: flex;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #141419;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: popReveal 0.32s var(--ease-spring) forwards;
+}
+
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.code-block-wrap {
+  background: #090a0e;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.code-steps {
+  padding-left: 18px;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.code-pre {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: #8bf0a6;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 14px;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+/* ==========================================================================
+   16. TOAST NOTIFICATIONS (DYNAMIC ISLAND INSPIRED)
+   ========================================================================== */
+.toast-stack {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 380px;
+  pointer-events: none;
+}
+
+.apple-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px;
+  border-radius: 18px;
+  background: rgba(22, 22, 28, 0.92);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7);
+  font-size: 0.83rem;
+  font-weight: 550;
+  color: var(--text-primary);
+  animation: toastIn 0.35s var(--ease-spring) forwards;
+}
+
+.apple-toast.is-leaving {
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+  transition: all 0.26s ease;
+}
+
+.toast-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.toast-dot--success { background: var(--accent-emerald); box-shadow: 0 0 10px var(--accent-emerald); }
+.toast-dot--warning { background: var(--accent-amber); box-shadow: 0 0 10px var(--accent-amber); }
+.toast-dot--error   { background: var(--accent-flame); box-shadow: 0 0 10px var(--accent-flame); }
+.toast-dot--info    { background: var(--accent-teal); box-shadow: 0 0 10px var(--accent-teal); }
+
+/* ==========================================================================
+   17. SCROLL REVEAL & KEYFRAMES
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s var(--ease-apple), transform 0.75s var(--ease-apple);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes popReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   18. RESPONSIVE BREAKPOINTS (MOBILE & TABLET PRECISION)
+   ========================================================================== */
+@media (max-width: 980px) {
+  .hero-grid,
+  .mod1-split,
+  .vehicles-grid,
+  .axiom-panel,
+  .promo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics-trio,
+  .quiz-options {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter-section {
+    padding: 76px 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .container {
+    padding: 0 18px;
+  }
+
+  .hud-inner {
+    padding: 10px 16px 8px;
+  }
+
+  .xp-meta {
+    min-width: auto;
+  }
+
+  .xp-rank {
+    max-width: 130px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hero-section {
+    padding: 44px 0 68px;
+  }
+
+  .axiom-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .meca-grid,
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .pericial-row,
+  .pericial-verdict,
+  .meca-banner,
+  .wallet-pass-body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pericial-actions {
+    width: 100%;
+  }
+
+  .pericial-choice {
+    flex: 1;
+    text-align: center;
+  }
+
+  .qr-frame {
+    align-self: center;
+  }
+
+  .review-monolith {
+    padding: 36px 22px;
+  }
+
+  .simulator-card,
+  .quiz-card,
+  .vehicle-card,
+  .axiom-panel,
+  .offer-showcase,
+  .pass-generator-card {
+    padding: 24px 20px;
+  }
+
+  .toast-stack {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+

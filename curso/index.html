@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ERS6KYPXT8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-ERS6KYPXT8');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070709" />
+  <title>Guía Interactiva de Supervivencia en Dos Ruedas | Axón Therapy Monterrey</title>
+  <meta
+    name="description"
+    content="Manual interactivo comunitario de seguridad vial y física aplicada para scooter eléctrico y bicicleta urbana en el Área Metropolitana de Monterrey, presentado por Axón Therapy."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121216'/%3E%3Ccircle cx='9.5' cy='21.5' r='4' fill='none' stroke='%23ff9f0a' stroke-width='2.4'/%3E%3Ccircle cx='22.5' cy='21.5' r='4' fill='none' stroke='%232dd4bf' stroke-width='2.4'/%3E%3Cpath d='M9.5 21.5L14 11h5l3.5 10.5' fill='none' stroke='%23f5f5f7' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+
+  <!-- Tipografía de alta legibilidad: SF Pro nativa en Apple + Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Sistema de Diseño Apple-Inspired (CSS Separado) -->
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Librerías ligeras en cliente: Tone.js (audio interactivo) y QRCode.js (pase QR) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+
+  <!-- Lógica Principal de la Aplicación (JS Separado) -->
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <!-- Iluminación Atmosférica Dinámica que cambia suavemente según el módulo activo -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div id="ambient-orb-a" class="ambient-orb ambient-orb--primary"></div>
+    <div id="ambient-orb-b" class="ambient-orb ambient-orb--secondary"></div>
+    <div class="ambient-noise"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- HUD SUPERIOR DE GAMIFICACIÓN Y NAVEGACIÓN (ESTILO APPLE GLASS)        -->
+  <!-- ===================================================================== -->
+  <header class="hud-header" id="hud-header">
+    <div class="hud-inner">
+      <div class="hud-top">
+        <a href="#inicio" class="brand-link" id="nav-brand-home">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="6.5" cy="17" r="3.2" />
+              <circle cx="17.5" cy="17" r="3.2" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 17L10.2 8.5h4.3L17.5 17M10.2 8.5L8.8 5.5h3.4" />
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <span class="brand-title">Supervivencia 2R</span>
+            <span class="brand-sub">Axón Therapy · Monterrey</span>
+          </div>
+        </a>
+
+        <div class="hud-controls">
+          <!-- Anillo de Progreso estilo Apple Watch Activity + Rango -->
+          <div class="xp-capsule" aria-live="polite">
+            <div class="xp-ring-wrap" aria-hidden="true">
+              <svg class="xp-ring-svg" viewBox="0 0 30 30">
+                <defs>
+                  <linearGradient id="xpRingGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ff9f0a" />
+                    <stop offset="55%" stop-color="#30d158" />
+                    <stop offset="100%" stop-color="#2dd4bf" />
+                  </linearGradient>
+                </defs>
+                <circle class="xp-ring-track" cx="15" cy="15" r="12" />
+                <circle id="xp-ring-circle" class="xp-ring-fill" cx="15" cy="15" r="12" />
+              </svg>
+            </div>
+            <div class="xp-meta">
+              <span id="rank-label" class="xp-rank">Aspirante</span>
+              <span id="xp-counter" class="xp-numbers">0 / 100 XP</span>
+            </div>
+          </div>
+
+          <!-- Control de Audio Interactivo -->
+          <button
+            id="btn-sound-toggle"
+            type="button"
+            class="icon-btn"
+            aria-label="Activar o silenciar efectos de sonido"
+            title="Activar o silenciar sonido"
+          >
+            <svg id="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+            </svg>
+            <svg id="icon-sound-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="display: none;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5zM22 9l-6 6M16 9l6 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Píldoras de Navegación por Módulos con Seguimiento de Scroll -->
+      <nav class="chapter-nav" aria-label="Módulos de la guía">
+        <a href="../" id="nav-back-linktree" class="chapter-pill" title="Volver a enlaces y contacto de Axón Therapy">
+          ← Enlaces Axón
+        </a>
+        <a href="#modulo-1" data-chapter="modulo-1" class="chapter-pill">
+          <span class="chapter-dot"></span>1. Asfalto Regio
+        </a>
+        <a href="#modulo-2" data-chapter="modulo-2" class="chapter-pill">
+          <span class="chapter-dot"></span>2. Scooter vs. Bici
+        </a>
+        <a href="#modulo-3" data-chapter="modulo-3" class="chapter-pill">
+          <span class="chapter-dot"></span>3. Axiomas Forenses
+        </a>
+        <a href="#modulo-4" data-chapter="modulo-4" class="chapter-pill">
+          <span class="chapter-dot"></span>4. Checklist M.E.C.A.
+        </a>
+        <a href="#modulo-5" data-chapter="modulo-5" class="chapter-pill">
+          <span class="chapter-dot"></span>5. Test Pericial
+        </a>
+        <a href="#modulo-6" data-chapter="modulo-6" class="chapter-pill">
+          <span class="chapter-dot"></span>6. Pase 2×$1,000 + QR
+        </a>
+        <a href="#axon-therapy" data-chapter="axon-therapy" class="chapter-pill">
+          <span class="chapter-dot"></span>Reseña Axón
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- HERO SECTION: KEYNOTE EDITORIAL + SKYLINE MONTERREY                 -->
+    <!-- =================================================================== -->
+    <section id="inicio" class="hero-section" data-theme="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content reveal is-visible">
+            <div>
+              <span class="eyebrow eyebrow--gold">Iniciativa Comunitaria · Axón Therapy Monterrey</span>
+              <h1 class="display-h1">
+                Guía Rápida de Supervivencia en Dos Ruedas.
+                <span class="tone-muted">Física aplicada para el asfalto regio.</span>
+              </h1>
+            </div>
+
+            <p class="lead-copy">
+              Manual interactivo de bolsillo para conductores de <strong>scooter eléctrico</strong> y <strong>bicicleta urbana</strong> en el Área Metropolitana de Monterrey. Completa los módulos, domina la técnica defensiva y desbloquea tu beneficio comunitario.
+            </p>
+
+            <blockquote class="forensic-quote">
+              <p>
+                “En el asfalto regio no se rueda por fe; se rueda por física aplicada y anticipación pericial. En dos ruedas, tu carrocería son tus propios huesos.”
+              </p>
+              <footer>Principio de Micromovilidad Defensiva · AMM</footer>
+            </blockquote>
+
+            <div class="cta-row">
+              <a href="#modulo-1" id="cta-start-training" class="btn-apple btn-apple--primary">
+                <span>Comenzar Entrenamiento</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#modulo-5" id="cta-go-pericial" class="btn-apple btn-apple--secondary">
+                <span>Ir al Test Pericial</span>
+              </a>
+            </div>
+
+            <p class="disclaimer-note">
+              <strong>Aviso transparente:</strong> Este programa es una iniciativa educativa comunitaria respaldada únicamente por Axón Therapy, sin validez oficial ni curricular ante autoridades viales.
+            </p>
+          </div>
+
+          <!-- Escenario Vectorial: Cerro de la Silla + Micromovilidad Regia -->
+          <div class="hero-stage reveal is-visible" id="hero-parallax-stage">
+            <div class="hero-artwork-frame">
+              <svg viewBox="0 0 460 320" width="100%" role="img" aria-label="Ilustración del Cerro de la Silla al atardecer con scooter eléctrico y bicicleta urbana en Monterrey">
+                <defs>
+                  <linearGradient id="mtyDuskSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#07090f" />
+                    <stop offset="48%" stop-color="#13192b" />
+                    <stop offset="82%" stop-color="#3a2018" />
+                    <stop offset="100%" stop-color="#6b2f14" />
+                  </linearGradient>
+                  <radialGradient id="mtySun" cx="72%" cy="27%" r="34%">
+                    <stop offset="0%" stop-color="#ffd580" stop-opacity="0.95" />
+                    <stop offset="42%" stop-color="#ff9f0a" stop-opacity="0.42" />
+                    <stop offset="100%" stop-color="#ff9f0a" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="sillaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1d2233" />
+                    <stop offset="100%" stop-color="#0c0e15" />
+                  </linearGradient>
+                  <linearGradient id="beamLight" x1="0" y1="0.5" x2="1" y2="0.5">
+                    <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.38" />
+                    <stop offset="100%" stop-color="#fff4cc" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Cielo crepuscular regio -->
+                <rect width="460" height="320" fill="url(#mtyDuskSky)" />
+                <rect width="460" height="240" fill="url(#mtySun)" />
+                <circle cx="332" cy="86" r="24" fill="#ffd98e" opacity="0.9" />
+
+                <!-- Cordillera trasera tenue -->
+                <path d="M0 212 L68 176 L132 192 L212 146 L295 184 L388 152 L460 186 L460 232 L0 232 Z" fill="#141826" opacity="0.7" />
+
+                <!-- Silueta icónica del Cerro de la Silla -->
+                <path
+                  d="M0 225 L52 184 L118 128 L162 72 L194 118 L236 96 L272 136 L328 176 L392 158 L460 194 L460 234 L0 234 Z"
+                  fill="url(#sillaGrad)"
+                  stroke="rgba(255,200,130,0.16)"
+                  stroke-width="1"
+                />
+                <!-- Relieve iluminado del pico norte y sur -->
+                <path d="M118 128 L162 72 L180 99 L152 114 L132 136 Z" fill="#2a3149" opacity="0.55" />
+                <path d="M214 108 L236 96 L254 117 L232 124 Z" fill="#2a3149" opacity="0.45" />
+
+                <!-- Skyline arquitectónico (Torres San Pedro / Centro) -->
+                <g fill="#090b10" stroke="rgba(255,255,255,0.06)" stroke-width="0.7">
+                  <rect x="24" y="182" width="22" height="52" rx="2" />
+                  <rect x="52" y="160" width="28" height="74" rx="2" />
+                  <rect x="86" y="190" width="20" height="44" rx="2" />
+                  <rect x="322" y="168" width="26" height="66" rx="2" />
+                  <rect x="354" y="148" width="32" height="86" rx="3" />
+                  <rect x="392" y="176" width="26" height="58" rx="2" />
+                </g>
+
+                <!-- Luces urbanas sutiles -->
+                <g fill="#ffcf70" opacity="0.65">
+                  <rect x="59" y="170" width="3.5" height="3.5" rx="0.8" />
+                  <rect x="68" y="170" width="3.5" height="3.5" rx="0.8" />
+                  <rect x="59" y="181" width="3.5" height="3.5" rx="0.8" />
+                  <rect x="362" y="158" width="4" height="4" rx="0.8" />
+                  <rect x="373" y="158" width="4" height="4" rx="0.8" />
+                  <rect x="362" y="170" width="4" height="4" rx="0.8" />
+                  <rect x="373" y="182" width="4" height="4" rx="0.8" />
+                </g>
+
+                <!-- Carpeta Asfáltica Metropolitana -->
+                <rect x="0" y="232" width="460" height="88" fill="#0d1017" />
+                <line x1="0" y1="232" x2="460" y2="232" stroke="#ff9f0a" stroke-width="2" opacity="0.75" />
+                <line
+                  x1="0"
+                  y1="276"
+                  x2="460"
+                  y2="276"
+                  stroke="rgba(255,255,255,0.42)"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-dasharray="28 24"
+                  class="svg-road-flow"
+                />
+
+                <!-- Scooter Eléctrico con Haz de 100m -->
+                <g transform="translate(88, 196)">
+                  <polygon points="52,18 124,4 124,38" fill="url(#beamLight)" />
+                  <circle cx="10" cy="58" r="10" fill="#07090d" stroke="#32ade6" stroke-width="3" />
+                  <circle cx="54" cy="58" r="10" fill="#07090d" stroke="#32ade6" stroke-width="3" />
+                  <line x1="10" y1="58" x2="54" y2="58" stroke="#e5e5ea" stroke-width="4.5" stroke-linecap="round" />
+                  <line x1="54" y1="58" x2="45" y2="14" stroke="#f5f5f7" stroke-width="3.8" stroke-linecap="round" />
+                  <line x1="38" y1="14" x2="52" y2="14" stroke="#32ade6" stroke-width="4" stroke-linecap="round" />
+                  <!-- Estrobo trasero rojo y faro frontal -->
+                  <circle cx="2" cy="53" r="3" fill="#ff375f" />
+                  <circle cx="50" cy="18" r="3" fill="#fff4cc" />
+                </g>
+
+                <!-- Bicicleta Urbana con Rotores y Faro -->
+                <g transform="translate(256, 188)">
+                  <polygon points="84,22 158,8 158,44" fill="url(#beamLight)" />
+                  <circle cx="18" cy="60" r="17.5" fill="none" stroke="#30d158" stroke-width="3.2" />
+                  <circle cx="18" cy="60" r="3.5" fill="#e5e5ea" />
+                  <circle cx="82" cy="60" r="17.5" fill="none" stroke="#30d158" stroke-width="3.2" />
+                  <circle cx="82" cy="60" r="3.5" fill="#e5e5ea" />
+                  <path d="M18 60 L46 60 L71 30 L37 30 Z" fill="none" stroke="#f5f5f7" stroke-width="3.2" stroke-linejoin="round" />
+                  <line x1="46" y1="60" x2="34" y2="20" stroke="#f5f5f7" stroke-width="3.2" stroke-linecap="round" />
+                  <line x1="27" y1="20" x2="42" y2="20" stroke="#30d158" stroke-width="3.8" stroke-linecap="round" />
+                  <line x1="82" y1="60" x2="69" y2="18" stroke="#f5f5f7" stroke-width="3.2" stroke-linecap="round" />
+                  <line x1="63" y1="18" x2="77" y2="18" stroke="#30d158" stroke-width="3.8" stroke-linecap="round" />
+                  <circle cx="4" cy="48" r="2.8" fill="#ff375f" />
+                  <circle cx="76" cy="22" r="3" fill="#fff4cc" />
+                </g>
+
+                <!-- Etiqueta telemétrica superior -->
+                <rect x="16" y="16" width="178" height="28" rx="14" fill="rgba(10,12,18,0.76)" stroke="rgba(255,255,255,0.16)" />
+                <circle cx="31" cy="30" r="3.5" fill="#ff9f0a" />
+                <text x="43" y="34" fill="#f5f5f7" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace" letter-spacing="0.04em">
+                  TELEMETRÍA VIAL · AMM
+                </text>
+              </svg>
+            </div>
+
+            <div class="hero-telemetry">
+              <div class="telemetry-cell">
+                <p class="telemetry-val">06</p>
+                <p class="telemetry-lbl">Módulos Tácticos</p>
+              </div>
+              <div class="telemetry-cell">
+                <p class="telemetry-val">100 XP</p>
+                <p class="telemetry-lbl">Rango Perito</p>
+              </div>
+              <div class="telemetry-cell">
+                <p class="telemetry-val">2×$1,000</p>
+                <p class="telemetry-lbl">Beneficio Axón</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 1: EL ASFALTO REGIO EN NÚMEROS                               -->
+    <!-- =================================================================== -->
+    <section id="modulo-1" class="chapter-section" data-theme="amber">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow eyebrow--amber">Módulo 01 · Calor, Tráfico y Física</span>
+            <h2 class="display-h2">
+              El Asfalto Regio en Números.
+              <span class="tone-muted">Cero margen de improvisación.</span>
+            </h2>
+            <p class="lead-copy" style="margin-top: 12px;">
+              El Área Metropolitana de Monterrey combina temperaturas extremas, saturación vehicular y pendientes severas. Entender sus magnitudes cambia cómo frenas.
+            </p>
+          </div>
+          <span class="xp-reward-tag">RETO MÓDULO 01 · +20 XP</span>
+        </div>
+
+        <!-- 3 Monolitos de Métricas Clave -->
+        <div class="metrics-trio reveal">
+          <article class="metric-monolith">
+            <div class="metric-top">
+              <p class="metric-number">40<span class="metric-unit">°C+</span></p>
+              <div class="metric-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z" />
+                </svg>
+              </div>
+            </div>
+            <div>
+              <h3 class="metric-title">Asfalto Canicular</h3>
+              <p class="metric-desc">
+                El calor extremo deforma la carpeta asfáltica y reblandece zonas críticas de frenado pesado en avenidas principales.
+              </p>
+            </div>
+          </article>
+
+          <article class="metric-monolith">
+            <div class="metric-top">
+              <p class="metric-number">&gt;2<span class="metric-unit">M</span></p>
+              <div class="metric-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14v-5l-2-5H7L5 12v5zm0 0v2m14-2v2M7.5 14.5h.01M16.5 14.5h.01" />
+                </svg>
+              </div>
+            </div>
+            <div>
+              <h3 class="metric-title">Vehículos Motorizados</h3>
+              <p class="metric-desc">
+                Saturan ejes metropolitanos como Gonzalitos, Constitución y Morones Prieto, comprimiendo tu espacio vital de maniobra.
+              </p>
+            </div>
+          </article>
+
+          <article class="metric-monolith">
+            <div class="metric-top">
+              <p class="metric-number">13<span class="metric-unit"> m</span></p>
+              <div class="metric-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="9" />
+                  <circle cx="12" cy="12" r="3.5" />
+                  <path stroke-linecap="round" d="M12 3v3m0 12v3M3 12h3m12 0h3" />
+                </svg>
+              </div>
+            </div>
+            <div>
+              <h3 class="metric-title">Frenado Real en Grava</h3>
+              <p class="metric-desc">
+                Distancia mínima total de detención viajando a solo <strong>25 km/h</strong> cuando existe tierra o grava suelta en el carril.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Amenazas Locales + Simulador Interactivo de Distancia de Frenado -->
+        <div class="mod1-split reveal">
+          <div class="surface-card risk-list">
+            <div class="risk-item">
+              <div class="risk-glyph" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 17h4l3 4 4-6 3 2h4" />
+                </svg>
+              </div>
+              <div>
+                <h3>Ahuellamiento y baches cortantes</h3>
+                <p>
+                  Las deformaciones por calor y carga pesada atrapan llantas pequeñas (<strong>&lt; 10"</strong>), provocando bloqueo frontal y eyección inmediata.
+                </p>
+              </div>
+            </div>
+
+            <div class="risk-item">
+              <div class="risk-glyph" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 20l7-12 4 6 3-4 4 10H3z" />
+                </svg>
+              </div>
+              <div>
+                <h3>Topografía de montaña y Fading</h3>
+                <p>
+                  Pendientes prolongadas en <strong>Cumbres, Loma Larga y San Pedro</strong> generan <em>fading</em> (fatiga térmica) en frenos mecánicos continuos.
+                </p>
+              </div>
+            </div>
+
+            <div class="risk-item">
+              <div class="risk-glyph" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 3L5 21M19 3l-4 18M12 7v3m0 4v3" />
+                </svg>
+              </div>
+              <div>
+                <h3>Falta de pacificación vial</h3>
+                <p>
+                  Arterias diseñadas para flujo rápido sin zonas de amortiguamiento ni infraestructura segregada continua para vehículos ligeros.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulador Físico de Distancia de Frenado -->
+          <div class="surface-card simulator-card">
+            <div class="sim-header">
+              <div>
+                <h3 class="sim-title">Laboratorio de Distancia de Frenado</h3>
+                <p class="sim-subtitle">Ajusta velocidad y adherencia para visualizar reacción + frenado real.</p>
+              </div>
+              <div class="sim-readout">
+                <span id="sim-distance-badge" class="sim-readout-val">13.0 m</span>
+                <span class="sim-readout-lbl">Distancia Total</span>
+              </div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <span>Velocidad de desplazamiento</span>
+                <span id="sim-speed-val" class="slider-live-val">25 km/h</span>
+              </div>
+              <input
+                id="sim-speed"
+                type="range"
+                min="15"
+                max="40"
+                step="1"
+                value="25"
+                class="apple-slider"
+                aria-label="Velocidad de desplazamiento en kilómetros por hora"
+              />
+              <div class="slider-ticks">
+                <span>15 km/h</span>
+                <span>25 km/h (Estándar)</span>
+                <span>40 km/h</span>
+              </div>
+            </div>
+
+            <div class="segmented-control" role="group" aria-label="Tipo de superficie">
+              <button type="button" data-surface="seco" class="seg-btn sim-surface-btn" id="btn-surface-seco">
+                Asfalto Seco
+              </button>
+              <button type="button" data-surface="grava" class="seg-btn sim-surface-btn is-active" id="btn-surface-grava">
+                Grava / Tierra
+              </button>
+              <button type="button" data-surface="lluvia" class="seg-btn sim-surface-btn" id="btn-surface-lluvia">
+                Lluvia Ligera
+              </button>
+            </div>
+
+            <div class="brake-telemetry-box">
+              <div class="brake-ruler">
+                <span>0 m</span>
+                <span>10 m</span>
+                <span>20 m</span>
+                <span>32 m+</span>
+              </div>
+              <div class="brake-lane" aria-hidden="true">
+                <div id="sim-reaction-bar" class="brake-bar-reaction" style="width: 16%;"></div>
+                <div id="sim-brake-bar" class="brake-bar-mech" style="width: 25%;">
+                  <span class="brake-marker-dot"></span>
+                </div>
+              </div>
+              <div class="brake-legend">
+                <div class="legend-items">
+                  <span class="legend-item">
+                    <span class="legend-swatch" style="background: #ffd60a;"></span>
+                    <span id="sim-reaction-readout" class="tabular">Reacción: 5.2 m</span>
+                  </span>
+                  <span class="legend-item">
+                    <span class="legend-swatch" style="background: #ff453a;"></span>
+                    <span id="sim-mech-readout" class="tabular">Frenado: 7.8 m</span>
+                  </span>
+                </div>
+                <span id="sim-cars-count" class="tabular">≈ 3.0 autos sedán</span>
+              </div>
+              <div id="sim-cars-visual" class="car-equiv-strip" aria-hidden="true"></div>
+              <p id="sim-feedback" class="sim-caption">
+                En <strong>grava o tierra suelta</strong> a <strong>25 km/h</strong> necesitas <strong>13.0 metros</strong> (~3.0 autos sedán) antes de detenerte sin derrapar.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini-Autoevaluación #1 -->
+        <div class="surface-card quiz-card reveal">
+          <div class="quiz-top">
+            <span class="quiz-kicker">Mini-Autoevaluación 01</span>
+            <h3 class="quiz-title">Física Térmica en Pendientes Regias</h3>
+          </div>
+          <p class="quiz-question">
+            Al descender por una pendiente prolongada en Cumbres o Loma Larga presionando frenos mecánicos de forma continua, ¿qué fenómeno crítico puede dejarte sin capacidad de frenado?
+          </p>
+          <div class="quiz-options" data-quiz-id="q1">
+            <button type="button" class="quiz-opt" data-quiz="q1" data-correct="false" data-xp="20" id="q1-opt-a">
+              <span class="quiz-opt-letter">OPCIÓN A</span>
+              <span>Efecto Venturi por exceso de viento frontal en descenso.</span>
+            </button>
+            <button type="button" class="quiz-opt" data-quiz="q1" data-correct="true" data-xp="20" id="q1-opt-b">
+              <span class="quiz-opt-letter">OPCIÓN B</span>
+              <span><em>Fading</em> o fatiga térmica por sobrecalentamiento de discos y zapatas.</span>
+            </button>
+            <button type="button" class="quiz-opt" data-quiz="q1" data-correct="false" data-xp="20" id="q1-opt-c">
+              <span class="quiz-opt-letter">OPCIÓN C</span>
+              <span>Incremento súbito de presión PSI que bloquea las válvulas.</span>
+            </button>
+          </div>
+          <div id="feedback-q1" class="quiz-feedback" role="status"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 2: SCOOTER ELÉCTRICO VS. BICICLETA URBANA                    -->
+    <!-- =================================================================== -->
+    <section id="modulo-2" class="chapter-section" data-theme="cyan">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow eyebrow--cyan">Módulo 02 · Geometría y Dinámica Operativa</span>
+            <h2 class="display-h2">
+              Scooter Eléctrico vs. Bicicleta Urbana.
+              <span class="tone-muted">Dos físicas distintas.</span>
+            </h2>
+            <p class="lead-copy" style="margin-top: 12px;">
+              Nunca conduzcas ambos vehículos con el mismo criterio de frenado o ataque de obstáculos. Inspecciona su arquitectura dinámica.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+            <div class="segmented-control" style="min-width: 270px;" role="group" aria-label="Filtro de enfoque de vehículo">
+              <button type="button" class="seg-btn vehicle-filter-btn is-active" data-focus="all" id="filter-veh-all">Ambos</button>
+              <button type="button" class="seg-btn vehicle-filter-btn" data-focus="scooter" id="filter-veh-scooter">Scooter</button>
+              <button type="button" class="seg-btn vehicle-filter-btn" data-focus="bici" id="filter-veh-bici">Bicicleta</button>
+            </div>
+            <span class="xp-reward-tag">RETO MÓDULO 02 · +20 XP</span>
+          </div>
+        </div>
+
+        <div class="vehicles-grid reveal">
+          <!-- Blueprint 1: Scooter Eléctrico -->
+          <article id="card-scooter" class="surface-card vehicle-card">
+            <div class="vehicle-head">
+              <div>
+                <span class="vehicle-kicker">Geometría Compacta</span>
+                <h3 class="vehicle-name">Scooter Eléctrico</h3>
+              </div>
+              <span class="wheel-spec-pill">Rueda 8.5" – 10"</span>
+            </div>
+
+            <div class="blueprint-frame">
+              <svg viewBox="0 0 340 155" width="100%" role="img" aria-label="Plano técnico de scooter eléctrico: centro de masa alto, frenado 70% atrás 30% adelante y riesgo en baches mayores a 5 cm">
+                <!-- Líneas guía CAD sutiles -->
+                <line x1="12" y1="126" x2="222" y2="126" stroke="#2c3545" stroke-width="2.5" />
+                <!-- Bache crítico > 5 cm -->
+                <path d="M222 126 L232 141 L272 141 L282 126 L328 126" fill="none" stroke="#ff375f" stroke-width="2.5" />
+                <text x="252" y="117" text-anchor="middle" fill="#ff6961" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">
+                  BACHE &gt; 5 CM
+                </text>
+
+                <!-- Ruedas 8.5"-10" y plataforma -->
+                <circle cx="82" cy="112" r="13.5" fill="#090c12" stroke="#32ade6" stroke-width="3.2" />
+                <circle cx="178" cy="112" r="13.5" fill="#090c12" stroke="#32ade6" stroke-width="3.2" />
+                <line x1="82" y1="112" x2="178" y2="112" stroke="#e5e5ea" stroke-width="5.5" stroke-linecap="round" />
+                <line x1="178" y1="112" x2="160" y2="30" stroke="#f5f5f7" stroke-width="4.2" stroke-linecap="round" />
+                <line x1="148" y1="30" x2="171" y2="30" stroke="#32ade6" stroke-width="4.5" stroke-linecap="round" />
+
+                <!-- Vector Centro de Masa ALTO + Flecha de Agachado hacia atrás -->
+                <circle cx="126" cy="46" r="11" fill="#ff9f0a" opacity="0.22" />
+                <circle cx="126" cy="46" r="4.8" fill="#ff9f0a" />
+                <line x1="126" y1="53" x2="126" y2="104" stroke="#ff9f0a" stroke-width="1.6" stroke-dasharray="4 3" />
+                <path d="M120 46 Q96 52 92 72" fill="none" stroke="#30d158" stroke-width="2" stroke-dasharray="3 2" />
+                <polygon points="89,70 95,70 91,77" fill="#30d158" />
+                <text x="126" y="24" text-anchor="middle" fill="#ffd580" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">
+                  CENTRO DE MASA ALTO
+                </text>
+
+                <!-- Distribución de Frenado -->
+                <rect x="40" y="76" width="64" height="19" rx="6" fill="rgba(50,173,230,0.2)" stroke="#32ade6" stroke-width="1" />
+                <text x="72" y="89" text-anchor="middle" fill="#f5f5f7" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">70% ATRÁS</text>
+
+                <rect x="172" y="76" width="64" height="19" rx="6" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+                <text x="204" y="89" text-anchor="middle" fill="#a1a1a6" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">30% ADEL.</text>
+              </svg>
+            </div>
+
+            <ul class="spec-rows">
+              <li class="spec-row">
+                <span class="spec-indicator"></span>
+                <span><strong>Centro de Masa Alto:</strong> Viajas erguido de pie. Exige <strong>flexionar rodillas y cargar el peso atrás</strong> al frenar para evitar salir catapultado.</span>
+              </li>
+              <li class="spec-row">
+                <span class="spec-indicator"></span>
+                <span><strong>Frenada Escalonada (120 mm):</strong> Rotores compactos; modula siempre <strong>70% freno trasero y 30% delantero</strong>.</span>
+              </li>
+              <li class="spec-row">
+                <span class="spec-indicator spec-indicator--warn"></span>
+                <span><strong>Vulnerabilidad en Baches:</strong> Peligro crítico de encaje frontal. Un corte o bache <strong>&gt; 5 cm</strong> bloquea el radio de giro de la rueda.</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Blueprint 2: Bicicleta Urbana -->
+          <article id="card-bici" class="surface-card vehicle-card">
+            <div class="vehicle-head">
+              <div>
+                <span class="vehicle-kicker vehicle-kicker--ice">Inercia Giroscópica</span>
+                <h3 class="vehicle-name">Bicicleta Urbana</h3>
+              </div>
+              <span class="wheel-spec-pill">Rueda 26" – 29"</span>
+            </div>
+
+            <div class="blueprint-frame">
+              <svg viewBox="0 0 340 155" width="100%" role="img" aria-label="Plano técnico de bicicleta urbana: centro de masa bajo en sillín, rotores de 160 mm y mejor ataque de baches">
+                <line x1="12" y1="126" x2="222" y2="126" stroke="#2c3545" stroke-width="2.5" />
+                <path d="M222 126 L232 137 L268 137 L278 126 L328 126" fill="none" stroke="#64d2ff" stroke-width="2.5" />
+                <text x="250" y="117" text-anchor="middle" fill="#64d2ff" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">
+                  SUPERA RODANDO
+                </text>
+
+                <!-- Ruedas 26"-29" y cuadro -->
+                <circle cx="84" cy="99" r="25" fill="none" stroke="#64d2ff" stroke-width="3.4" />
+                <circle cx="182" cy="99" r="25" fill="none" stroke="#64d2ff" stroke-width="3.4" />
+                <path d="M84 99 L126 99 L163 58 L114 58 Z" fill="none" stroke="#f5f5f7" stroke-width="3.4" stroke-linejoin="round" />
+                <line x1="126" y1="99" x2="107" y2="43" stroke="#f5f5f7" stroke-width="3.4" />
+                <line x1="97" y1="43" x2="119" y2="43" stroke="#64d2ff" stroke-width="4.5" stroke-linecap="round" />
+                <line x1="182" y1="99" x2="159" y2="39" stroke="#f5f5f7" stroke-width="3.4" />
+                <line x1="152" y1="39" x2="171" y2="39" stroke="#64d2ff" stroke-width="4.5" stroke-linecap="round" />
+
+                <!-- Centro de Masa BAJO -->
+                <circle cx="126" cy="72" r="11" fill="#30d158" opacity="0.22" />
+                <circle cx="126" cy="72" r="4.8" fill="#30d158" />
+                <text x="126" y="24" text-anchor="middle" fill="#8bf0a6" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">
+                  CENTRO DE MASA BAJO (SILLÍN)
+                </text>
+
+                <!-- Rotor 160 mm -->
+                <rect x="150" y="90" width="74" height="19" rx="6" fill="rgba(100,210,255,0.18)" stroke="#64d2ff" stroke-width="1" />
+                <text x="187" y="103" text-anchor="middle" fill="#f5f5f7" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">ROTOR 160 MM</text>
+              </svg>
+            </div>
+
+            <ul class="spec-rows">
+              <li class="spec-row">
+                <span class="spec-indicator"></span>
+                <span><strong>Centro de Masa Bajo:</strong> El anclaje en sillín y pedales otorga mayor palanca lateral y estabilidad en maniobras evasivas.</span>
+              </li>
+              <li class="spec-row">
+                <span class="spec-indicator"></span>
+                <span><strong>Rotores de 160 mm:</strong> Mayor superficie de disipación térmica y modulación progresiva en bajadas prolongadas.</span>
+              </li>
+              <li class="spec-row">
+                <span class="spec-indicator spec-indicator--amber"></span>
+                <span><strong>Rieles y Rejillas Pluviales:</strong> Riesgo medio de barrido lateral; al igual que el scooter, <strong>obligada a cruzar a 90° sin frenar</strong>.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Mini-Autoevaluación #2 -->
+        <div class="surface-card quiz-card reveal">
+          <div class="quiz-top">
+            <span class="quiz-kicker">Mini-Autoevaluación 02</span>
+            <h3 class="quiz-title">Biomecánica de Frenado de Emergencia en Scooter</h3>
+          </div>
+          <p class="quiz-question">
+            Debes frenar de emergencia en tu scooter eléctrico a 25 km/h. ¿Cuál es la postura corporal y distribución exacta de frenado para evitar salir proyectado sobre el manubrio?
+          </p>
+          <div class="quiz-options" data-quiz-id="q2">
+            <button type="button" class="quiz-opt" data-quiz="q2" data-correct="false" data-xp="20" id="q2-opt-a">
+              <span class="quiz-opt-letter">OPCIÓN A</span>
+              <span>Mantenerte erguido con brazos rígidos y aplicar 80% de freno delantero.</span>
+            </button>
+            <button type="button" class="quiz-opt" data-quiz="q2" data-correct="true" data-xp="20" id="q2-opt-b">
+              <span class="quiz-opt-letter">OPCIÓN B</span>
+              <span>Agacharte desplazando cadera hacia atrás y frenar escalonado 70% atrás / 30% adelante.</span>
+            </button>
+            <button type="button" class="quiz-opt" data-quiz="q2" data-correct="false" data-xp="20" id="q2-opt-c">
+              <span class="quiz-opt-letter">OPCIÓN C</span>
+              <span>Girar el manubrio a 45° mientras bloqueas ambas manetas al máximo.</span>
+            </button>
+          </div>
+          <div id="feedback-q2" class="quiz-feedback" role="status"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 3: LOS 3 AXIOMAS FORENSES DE SUPERVIVENCIA                   -->
+    <!-- =================================================================== -->
+    <section id="modulo-3" class="chapter-section" data-theme="crimson">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow eyebrow--crimson">Módulo 03 · Reglas de Oro Periciales</span>
+            <h2 class="display-h2">
+              Los 3 Axiomas Forenses de Supervivencia.
+              <span class="tone-muted">Anticipación táctica.</span>
+            </h2>
+            <p class="lead-copy" style="margin-top: 12px;">
+              Tres escenarios concentran los siniestros viales graves en micromovilidad urbana. Selecciona cada caso para analizar su geometría de riesgo.
+            </p>
+          </div>
+          <span class="xp-reward-tag">RETO MÓDULO 03 · +30 XP</span>
+        </div>
+
+        <!-- Selector Segmentado de Axiomas -->
+        <div class="axiom-tabs reveal" role="tablist" aria-label="Casos forenses de supervivencia">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-axiom-1"
+            id="tab-axiom-1"
+            data-axiom="1"
+            class="axiom-tab-btn is-active"
+          >
+            <span class="axiom-num">01</span>
+            <span>Camiones y Efecto Venturi</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-axiom-2"
+            id="tab-axiom-2"
+            data-axiom="2"
+            class="axiom-tab-btn"
+          >
+            <span class="axiom-num">02</span>
+            <span>Vías Férreas y Rejillas</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-axiom-3"
+            id="tab-axiom-3"
+            data-axiom="3"
+            class="axiom-tab-btn"
+          >
+            <span class="axiom-num">03</span>
+            <span>Zona de Puerta (Dooring)</span>
+          </button>
+        </div>
+
+        <!-- PANEL AXIOMA 1: CAMIONES Y TRÁILERES -->
+        <div id="panel-axiom-1" role="tabpanel" class="surface-card axiom-panel is-active">
+          <div class="axiom-copy">
+            <span class="eyebrow eyebrow--crimson" style="margin-bottom: 0;">Peligro Mortal · Punto Ciego + Succión Aerodinámica</span>
+            <h3 class="axiom-title">Camiones Urbanos y Tráileres</h3>
+            <div class="axiom-points">
+              <div class="axiom-point">
+                <strong>Prohibido rebasar por la derecha:</strong> El operador de transporte pesado tiene un cono ciego absoluto de <strong>3.5 metros</strong> sobre su flanco derecho.
+              </div>
+              <div class="axiom-point">
+                <strong>Efecto Venturi a 50 km/h:</strong> El desplazamiento de masa de aire genera baja presión lateral que succiona vehículos ligeros hacia los ejes duales.
+              </div>
+              <div class="axiom-point">
+                <strong>Posicionamiento Defensivo:</strong> Mantén <strong>4 segundos</strong> de distancia atrás y colócate siempre haciendo contacto visual en su <strong>espejo retrovisor izquierdo</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="axiom-diagram-box">
+            <svg viewBox="0 0 380 230" width="100%" role="img" aria-label="Diagrama táctico superior de camión urbano: punto ciego derecho de 3.5 m, succión Venturi y zona segura de 4 segundos en espejo izquierdo">
+              <rect width="380" height="230" rx="14" fill="#080a10" />
+              <line x1="16" y1="115" x2="364" y2="115" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-dasharray="12 10" />
+
+              <!-- Zona Roja: Punto Ciego Derecho 3.5m -->
+              <path
+                d="M142 134 L330 134 L352 212 L120 212 Z"
+                fill="rgba(255, 55, 95, 0.18)"
+                stroke="#ff375f"
+                stroke-width="1.6"
+                stroke-dasharray="6 4"
+              />
+              <text x="236" y="178" text-anchor="middle" fill="#ff8fa3" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">
+                PUNTO CIEGO DERECHO · 3.5 M
+              </text>
+              <text x="236" y="195" text-anchor="middle" fill="#ffc2cc" font-size="9.2" font-weight="500" font-family="Inter, sans-serif">
+                Succión Venturi hacia llantas duales — Nunca rebases aquí
+              </text>
+
+              <!-- Vectores de succión Venturi -->
+              <path d="M188 156 C188 144, 192 138, 196 134" stroke="#ff6961" stroke-width="2" fill="none" />
+              <polygon points="192,135 199,132 198,139" fill="#ff6961" />
+              <path d="M268 156 C268 144, 264 138, 260 134" stroke="#ff6961" stroke-width="2" fill="none" />
+              <polygon points="258,139 257,132 264,135" fill="#ff6961" />
+
+              <!-- Zona Verde: Espejo Izquierdo + 4 Segundos -->
+              <rect x="20" y="24" width="112" height="62" rx="12" fill="rgba(48, 209, 88, 0.14)" stroke="#30d158" stroke-width="1.6" />
+              <circle cx="76" cy="39" r="5" fill="#30d158" />
+              <text x="76" y="57" text-anchor="middle" fill="#8bf0a6" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">
+                ZONA SEGURA
+              </text>
+              <text x="76" y="72" text-anchor="middle" fill="#d1fae5" font-size="8.8" font-weight="500" font-family="Inter, sans-serif">
+                4 s atrás · Espejo Izq.
+              </text>
+
+              <!-- Línea de visión directa al espejo izquierdo -->
+              <line x1="132" y1="54" x2="312" y2="54" stroke="#30d158" stroke-width="1.8" stroke-dasharray="5 5" />
+
+              <!-- Camión / Tráiler (Vista Cenital) -->
+              <rect x="148" y="66" width="166" height="64" rx="8" fill="#1e2430" stroke="rgba(255,255,255,0.32)" stroke-width="1.6" />
+              <rect x="290" y="70" width="40" height="56" rx="6" fill="#2c3444" stroke="rgba(255,255,255,0.5)" stroke-width="1.6" />
+              <!-- Espejo Izquierdo iluminado -->
+              <rect x="309" y="51" width="11" height="8" rx="2" fill="#30d158" />
+              <text x="224" y="102" text-anchor="middle" fill="#f5f5f7" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">
+                UNIDAD PESADA (50 KM/H) →
+              </text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- PANEL AXIOMA 2: VÍAS FÉRREAS Y REJILLAS (SIMULADOR DE ÁNGULO) -->
+        <div id="panel-axiom-2" role="tabpanel" class="surface-card axiom-panel">
+          <div class="axiom-copy">
+            <span class="eyebrow eyebrow--amber" style="margin-bottom: 0;">Fleteros · Ruiz Cortines · San Nicolás</span>
+            <h3 class="axiom-title">Vías Férreas y Rejillas Pluviales</h3>
+            <div class="axiom-points">
+              <div class="axiom-point">
+                <strong>Cero metal en diagonal:</strong> Prepara tu trazada con anticipación para cortar los rieles siempre a <strong>90° perpendiculares</strong>.
+              </div>
+              <div class="axiom-point">
+                <strong>Principio de inercia pura (μ ≈ 0.10):</strong> Sobre acero liso o húmedo la fricción cae drásticamente. <strong>No aceleres ni toques los frenos</strong>; cruza por impulso recto.
+              </div>
+              <div class="axiom-point">
+                <strong>Descompresión (<em>De-weighting</em>):</strong> Flexiona rodillas y absorbe el impacto para aliviar hasta el <strong>60% del peso</strong> sobre la rueda frontal.
+              </div>
+            </div>
+          </div>
+
+          <div class="axiom-diagram-box">
+            <div class="rail-sim-head">
+              <span>Simulador interactivo de ángulo de ataque:</span>
+              <span id="rail-angle-badge" class="angle-status-pill angle-status-pill--safe">90° · SEGURO</span>
+            </div>
+
+            <svg viewBox="0 0 360 170" width="100%" role="img" aria-label="Simulador interactivo de ángulo de cruce sobre vías férreas de 25 a 90 grados">
+              <rect width="360" height="170" rx="12" fill="#0c0f16" />
+              <!-- Durmientes -->
+              <g stroke="#252c3a" stroke-width="7" stroke-linecap="round">
+                <line x1="152" y1="18" x2="208" y2="18" />
+                <line x1="152" y1="48" x2="208" y2="48" />
+                <line x1="152" y1="78" x2="208" y2="78" />
+                <line x1="152" y1="108" x2="208" y2="108" />
+                <line x1="152" y1="138" x2="208" y2="138" />
+              </g>
+              <!-- Rieles de acero -->
+              <line x1="164" y1="0" x2="164" y2="170" stroke="#8e9bb0" stroke-width="5.5" />
+              <line x1="196" y1="0" x2="196" y2="170" stroke="#8e9bb0" stroke-width="5.5" />
+
+              <!-- Vector dinámico del conductor -->
+              <g id="rail-rider-group" transform="rotate(0, 180, 85)">
+                <line
+                  x1="56"
+                  y1="85"
+                  x2="304"
+                  y2="85"
+                  id="rail-path-line"
+                  stroke="#30d158"
+                  stroke-width="3.5"
+                  stroke-dasharray="8 6"
+                />
+                <rect x="142" y="74" width="76" height="22" rx="11" id="rail-vehicle-box" fill="#30d158" />
+                <text x="180" y="88" text-anchor="middle" fill="#041d0a" font-size="9.5" font-weight="800" font-family="JetBrains Mono, monospace">
+                  2 RUEDAS →
+                </text>
+              </g>
+            </svg>
+
+            <div class="slider-group" style="margin-top: 14px;">
+              <input
+                id="rail-angle-slider"
+                type="range"
+                min="25"
+                max="90"
+                step="5"
+                value="90"
+                class="apple-slider"
+                aria-label="Ángulo de cruce sobre vías férreas en grados"
+              />
+              <div class="slider-ticks">
+                <span>25° (Encaje fatal)</span>
+                <span>60° (Riesgo alto)</span>
+                <span>90° (Perpendicular)</span>
+              </div>
+              <p id="rail-feedback" class="sim-caption" style="margin-top: 4px; color: #8bf0a6;">
+                Trazada perpendicular perfecta (90°): la llanta corta el riel limpiamente por inercia sin encajarse ni barrer.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL AXIOMA 3: ZONA DE PUERTA (DOORING) -->
+        <div id="panel-axiom-3" role="tabpanel" class="surface-card axiom-panel">
+          <div class="axiom-copy">
+            <span class="eyebrow eyebrow--crimson" style="margin-bottom: 0;">0.4 Segundos de Margen · Centro y Zonas Comerciales</span>
+            <h3 class="axiom-title">La “Zona de Puerta” (<em>Dooring</em>)</h3>
+            <div class="axiom-points">
+              <div class="axiom-point">
+                <strong>Cinemática imposible de esquivar:</strong> Una portezuela se abre en <strong>0.4 segundos</strong>. Rodando a <strong>20 km/h</strong> junto a vehículos estacionados, la colisión supera el tiempo de reacción humano.
+              </div>
+              <div class="axiom-point">
+                <strong>Colchón lateral de 1.50 metros:</strong> Traza tu línea manteniendo al menos <strong>1.50 m</strong> de separación constante respecto a cualquier fila de autos detenidos.
+              </div>
+              <div class="axiom-point">
+                <strong>Respaldo Normativo:</strong> El <strong>Reglamento Homologado de Tránsito de Monterrey</strong> ampara ocupar el centro del carril cuando la extrema derecha presenta riesgo.
+              </div>
+            </div>
+          </div>
+
+          <div class="axiom-diagram-box">
+            <svg viewBox="0 0 380 225" width="100%" role="img" aria-label="Diagrama de Zona de Puerta con apertura en 0.4 segundos y margen seguro de 1.50 metros">
+              <rect width="380" height="225" rx="14" fill="#080a10" />
+              <!-- Acera / Banqueta -->
+              <rect x="0" y="178" width="380" height="47" fill="#181c24" />
+              <line x1="0" y1="178" x2="380" y2="178" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+              <text x="190" y="205" text-anchor="middle" fill="#8e95a5" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">
+                BANQUETA / ACERA PEATONAL
+              </text>
+
+              <!-- Vehículo Estacionado -->
+              <rect x="98" y="122" width="174" height="50" rx="12" fill="#232936" stroke="rgba(255,255,255,0.34)" stroke-width="1.6" />
+              <text x="185" y="151" text-anchor="middle" fill="#f5f5f7" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">
+                AUTO ESTACIONADO
+              </text>
+
+              <!-- Arco de Apertura Súbita de Puerta (0.4s) -->
+              <path d="M186 122 L148 76 A 58 58 0 0 1 204 66 Z" fill="rgba(255, 55, 95, 0.28)" stroke="#ff375f" stroke-width="1.8" />
+              <line x1="186" y1="122" x2="150" y2="78" stroke="#ff8fa3" stroke-width="3.8" stroke-linecap="round" />
+              <text x="180" y="99" text-anchor="middle" fill="#ffd4dc" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">
+                DOORING (0.4 s)
+              </text>
+
+              <!-- Carril Seguro Tomado (1.50 m) -->
+              <rect
+                x="18"
+                y="18"
+                width="344"
+                height="44"
+                rx="11"
+                fill="rgba(48, 209, 88, 0.14)"
+                stroke="#30d158"
+                stroke-width="1.6"
+                stroke-dasharray="6 4"
+              />
+              <text x="190" y="44" text-anchor="middle" fill="#8bf0a6" font-size="10.2" font-weight="700" font-family="JetBrains Mono, monospace">
+                TRAZADA SEGURA · CENTRO DE CARRIL (1.50 M LIBRES)
+              </text>
+
+              <!-- Cota técnica de 1.50 m -->
+              <line x1="308" y1="62" x2="308" y2="122" stroke="#ffd60a" stroke-width="2" />
+              <line x1="302" y1="62" x2="314" y2="62" stroke="#ffd60a" stroke-width="2" />
+              <line x1="302" y1="122" x2="314" y2="122" stroke="#ffd60a" stroke-width="2" />
+              <text x="338" y="96" text-anchor="middle" fill="#ffd60a" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">
+                1.50 m
+              </text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Mini-Autoevaluación #3 -->
+        <div class="surface-card quiz-card reveal">
+          <div class="quiz-top">
+            <span class="quiz-kicker">Mini-Autoevaluación 03</span>
+            <h3 class="quiz-title">Decisión Pericial en Tiempo Real</h3>
+          </div>
+          <p class="quiz-question">
+            Circulas por Av. Ruiz Cortines y te aproximas a vías férreas húmedas. ¿Cuál es la secuencia técnica exacta que debes ejecutar?
+          </p>
+          <div class="quiz-options" data-quiz-id="q3">
+            <button type="button" class="quiz-opt" data-quiz="q3" data-correct="false" data-xp="30" id="q3-opt-a">
+              <span class="quiz-opt-letter">OPCIÓN A</span>
+              <span>Entrar en diagonal suave aplicando freno ligero sobre el riel para modular velocidad.</span>
+            </button>
+            <button type="button" class="quiz-opt" data-quiz="q3" data-correct="false" data-xp="30" id="q3-opt-b">
+              <span class="quiz-opt-letter">OPCIÓN B</span>
+              <span>Acelerar a fondo al pisar el acero cargando todo tu peso sobre el manubrio.</span>
+            </button>
+            <button type="button" class="quiz-opt" data-quiz="q3" data-correct="true" data-xp="30" id="q3-opt-c">
+              <span class="quiz-opt-letter">OPCIÓN C</span>
+              <span>Alinear a 90° antes del riel, cruzar por inercia pura sin frenar ni acelerar y aplicar <em>de-weighting</em> frontal.</span>
+            </button>
+          </div>
+          <div id="feedback-q3" class="quiz-feedback" role="status"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 4: CHECKLIST PRE-RODADA "M.E.C.A."                           -->
+    <!-- =================================================================== -->
+    <section id="modulo-4" class="chapter-section" data-theme="emerald">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow eyebrow--emerald">Módulo 04 · Protocolo de 60 Segundos</span>
+            <h2 class="display-h2">
+              Checklist Pre-Rodada “M.E.C.A.”
+              <span class="tone-muted">Inspección antes de rodar.</span>
+            </h2>
+            <p class="lead-copy" style="margin-top: 12px;">
+              Verifica los 4 sistemas vitales antes de incorporarte al tránsito. Activa el cronómetro para entrenar tu inspección completa en menos de un minuto.
+            </p>
+          </div>
+
+          <div class="timer-controls">
+            <button id="btn-meca-timer" type="button" class="timer-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                <circle cx="12" cy="13" r="8" />
+                <path stroke-linecap="round" d="M12 9v4l2.5 2.5M9 2h6" />
+              </svg>
+              <span id="meca-timer-text" class="tabular">Iniciar Reto 60s</span>
+            </button>
+            <span class="xp-reward-tag">+30 XP AL COMPLETAR</span>
+          </div>
+        </div>
+
+        <div class="meca-grid reveal">
+          <button type="button" class="meca-card" data-meca="M" id="meca-btn-m" aria-pressed="false">
+            <div class="meca-letter">M</div>
+            <div class="meca-body">
+              <div class="meca-row-top">
+                <h3 class="meca-title">Mecánica</h3>
+                <span class="meca-state">Pendiente</span>
+              </div>
+              <p class="meca-desc">
+                Mástil de dirección sin holgura, perno de pliegue firme y pasador de seguridad bloqueado antes de subir.
+              </p>
+            </div>
+          </button>
+
+          <button type="button" class="meca-card" data-meca="E" id="meca-btn-e" aria-pressed="false">
+            <div class="meca-letter">E</div>
+            <div class="meca-body">
+              <div class="meca-row-top">
+                <h3 class="meca-title">Electrónica</h3>
+                <span class="meca-state">Pendiente</span>
+              </div>
+              <p class="meca-desc">
+                Manetas de freno con tensión firme (no tocan el puño) y sensor de corte automático de motor operativo.
+              </p>
+            </div>
+          </button>
+
+          <button type="button" class="meca-card" data-meca="C" id="meca-btn-c" aria-pressed="false">
+            <div class="meca-letter">C</div>
+            <div class="meca-body">
+              <div class="meca-row-top">
+                <h3 class="meca-title">Contacto</h3>
+                <span class="meca-state">Pendiente</span>
+              </div>
+              <p class="meca-desc">
+                Neumáticos calibrados entre <strong>45 y 50 PSI</strong> para maximizar tracción y evitar ponchaduras por pellizco en baches.
+              </p>
+            </div>
+          </button>
+
+          <button type="button" class="meca-card" data-meca="A" id="meca-btn-a" aria-pressed="false">
+            <div class="meca-letter">A</div>
+            <div class="meca-body">
+              <div class="meca-row-top">
+                <h3 class="meca-title">Alumbrado</h3>
+                <span class="meca-state">Pendiente</span>
+              </div>
+              <p class="meca-desc">
+                Faro blanco frontal con visibilidad mínima a <strong>100 m</strong> y estrobo trasero rojo encendido de día y de noche.
+              </p>
+            </div>
+          </button>
+        </div>
+
+        <div id="meca-complete-banner" class="meca-banner" role="status">
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <div class="axon-emblem" style="width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <div>
+              <h4 style="font-size: 1.05rem; font-weight: 700; color: #b7f7c8;">Protocolo M.E.C.A. Verificado (+30 XP)</h4>
+              <p style="font-size: 0.86rem; color: var(--text-secondary);">
+                Tu vehículo cumple los parámetros operativos esenciales para incorporarse a vías urbanas del AMM.
+              </p>
+            </div>
+          </div>
+          <span class="angle-status-pill angle-status-pill--safe" style="white-space: nowrap;">APTO PARA RODAR</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 5: AUTOEVALUACIÓN PERICIAL                                   -->
+    <!-- =================================================================== -->
+    <section id="modulo-5" class="chapter-section" data-theme="coral">
+      <div class="container container--narrow">
+        <div class="reveal" style="text-align: center; margin-bottom: 44px;">
+          <span class="eyebrow eyebrow--coral">Módulo 05 · Diagnóstico Honesto</span>
+          <h2 class="display-h2">
+            Autoevaluación Pericial.
+            <span class="tone-muted">¿Estás listo para la calle?</span>
+          </h2>
+          <p class="lead-copy" style="margin: 12px auto 0;">
+            Responde con total transparencia estas tres preguntas críticas para conocer tu nivel real de exposición vial en Monterrey.
+          </p>
+        </div>
+
+        <div class="pericial-stack reveal">
+          <div class="surface-card pericial-row">
+            <div class="pericial-q">
+              <span class="pericial-idx">01</span>
+              <p>
+                ¿Sabes cómo ejecutar un desvío evasivo en scooter a <strong>25 km/h</strong> sin bloquear el eje delantero ni perder tracción lateral?
+              </p>
+            </div>
+            <div class="pericial-actions">
+              <button type="button" class="pericial-choice" data-pkey="p1" data-pval="si" id="p1-yes">Sí domino</button>
+              <button type="button" class="pericial-choice" data-pkey="p1" data-pval="no" id="p1-no">No aún</button>
+            </div>
+          </div>
+
+          <div class="surface-card pericial-row">
+            <div class="pericial-q">
+              <span class="pericial-idx">02</span>
+              <p>
+                ¿Conoces tus derechos y responsabilidades periciales ante el <strong>Ministerio Público</strong> si un automovilista invade tu carril de circulación?
+              </p>
+            </div>
+            <div class="pericial-actions">
+              <button type="button" class="pericial-choice" data-pkey="p2" data-pval="si" id="p2-yes">Sí domino</button>
+              <button type="button" class="pericial-choice" data-pkey="p2" data-pval="no" id="p2-no">No aún</button>
+            </div>
+          </div>
+
+          <div class="surface-card pericial-row">
+            <div class="pericial-q">
+              <span class="pericial-idx">03</span>
+              <p>
+                ¿Sabes estimar tu distancia real de detención sobre pavimento con lluvia ligera (película aceitosa) en arterias como <strong>Colón o Madero</strong>?
+              </p>
+            </div>
+            <div class="pericial-actions">
+              <button type="button" class="pericial-choice" data-pkey="p3" data-pval="si" id="p3-yes">Sí domino</button>
+              <button type="button" class="pericial-choice" data-pkey="p3" data-pval="no" id="p3-no">No aún</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="pericial-result-box" class="pericial-verdict" role="status">
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <span id="pericial-badge" class="eyebrow" style="margin-bottom: 0;"></span>
+            <h3 id="pericial-title" style="font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em;"></h3>
+            <p id="pericial-desc" style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.55;"></p>
+          </div>
+          <a href="#modulo-6" class="btn-apple btn-apple--primary" style="flex-shrink: 0;">
+            <span>Activar Promo 2×$1,000</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 6: RECONOCIMIENTO COMUNITARIO + PROMO 2x$1,000 + PASE QR     -->
+    <!-- =================================================================== -->
+    <section id="modulo-6" class="chapter-section" data-theme="gold">
+      <div class="container">
+        <div class="reveal" style="text-align: center; max-width: 740px; margin: 0 auto 52px;">
+          <span class="eyebrow eyebrow--gold">Módulo 06 · Recompensa Exclusiva de Comunidad</span>
+          <h2 class="display-h2">
+            Reconocimiento Comunitario Axón Therapy.
+            <span class="tone-muted">Cuida tu cuerpo tras rodar.</span>
+          </h2>
+          <p class="lead-copy" style="margin: 14px auto 0;">
+            Esta guía interactiva es una iniciativa de bienestar comunitario. <strong>No posee validez oficial ni curricular</strong>; es reconocida exclusivamente por <strong>Axón Therapy</strong> para recompensar tu compromiso con la seguridad vial.
+          </p>
+        </div>
+
+        <div class="promo-grid reveal">
+          <!-- Columna Izquierda: Oferta 2 x $1,000 MXN -->
+          <div class="surface-card offer-showcase">
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <div class="offer-badges">
+                <span class="badge-gold">Beneficio Comunidad 2R</span>
+                <span class="badge-save">AHORRAS $200 MXN</span>
+              </div>
+
+              <h3 class="offer-headline">
+                Masaje Completo<br />
+                <span style="color: var(--accent-gold);">2 × $1,000 MXN</span>
+              </h3>
+
+              <div class="price-comparison">
+                <div>
+                  <p class="price-old-lbl">Precio Regular</p>
+                  <p class="price-old-val tabular">$600 MXN c/u</p>
+                  <p class="price-sub">$1,200 MXN por 2 sesiones</p>
+                </div>
+                <div style="text-align: right;">
+                  <p class="price-new-lbl">Precio Comunidad</p>
+                  <p class="price-new-val tabular">2 × $1,000</p>
+                  <p class="price-sub">Mostrando tu Pase QR</p>
+                </div>
+              </div>
+
+              <ul class="benefit-checks">
+                <li>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Recuperación muscular integral para espalda, cuello y piernas tras la vibración y postura del rodaje urbano.</span>
+                </li>
+                <li>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Flexible: disfruta ambas sesiones tú mismo o compártelas con un acompañante en <strong>Axón Therapy</strong>.</span>
+                </li>
+                <li>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Validación inmediata: presenta tu QR digital en clínica para activar y registrar tu folio promocional.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="transparency-foot">
+              <strong style="color: var(--accent-gold);">Transparencia comunitaria:</strong> Este pase acredita únicamente tu participación en la guía preventiva de Axón Therapy para hacer válido el beneficio vigente.
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Formulario + Pase Digital estilo Apple Wallet -->
+          <div class="surface-card pass-generator-card">
+            <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px;">
+              <div>
+                <h3 style="font-size: 1.35rem; font-weight: 700; letter-spacing: -0.025em;">Genera tu Pase QR Personal</h3>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px;">
+                  Ingresa tus datos para emitir tu folio único escaneable y descargarlo en tu galería.
+                </p>
+              </div>
+              <span id="promo-xp-badge" class="xp-reward-tag">Puntaje: 0 XP</span>
+            </div>
+
+            <form id="promo-qr-form" style="display: flex; flex-direction: column; gap: 16px;" novalidate>
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label for="qr-nombre" class="field-label">Nombre completo <span style="color: var(--accent-crimson);">*</span></label>
+                  <input
+                    id="qr-nombre"
+                    type="text"
+                    required
+                    autocomplete="name"
+                    placeholder="Ej. Ana Sofía Garza"
+                    class="apple-input"
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="qr-telefono" class="field-label">Teléfono / WhatsApp <span style="color: var(--accent-crimson);">*</span></label>
+                  <input
+                    id="qr-telefono"
+                    type="tel"
+                    required
+                    autocomplete="tel"
+                    placeholder="Ej. 81 1234 5678"
+                    class="apple-input"
+                  />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="qr-contacto" class="field-label">
+                  Correo electrónico o usuario de Instagram <span style="color: var(--text-tertiary); font-weight: 400;">(opcional)</span>
+                </label>
+                <input
+                  id="qr-contacto"
+                  type="text"
+                  placeholder="Ej. @tu_usuario o correo@ejemplo.com"
+                  class="apple-input"
+                />
+              </div>
+
+              <button type="submit" id="btn-generate-qr" class="btn-apple btn-apple--gold" style="width: 100%; margin-top: 4px;">
+                <span>Activar Promo 2×$1,000 y Emitir Pase QR</span>
+              </button>
+            </form>
+
+            <!-- Pase Digital Emitido (Estilo Apple Wallet) -->
+            <div id="qr-result-card" class="wallet-pass" aria-live="polite">
+              <div class="wallet-pass-top">
+                <div class="wallet-brand">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e5c158" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="3" />
+                    <path stroke-linecap="round" d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" />
+                  </svg>
+                  <span>AXÓN THERAPY · PASE COMUNIDAD</span>
+                </div>
+                <span class="wallet-status">2×$1,000 ACTIVO</span>
+              </div>
+
+              <div class="wallet-pass-body">
+                <div class="qr-frame">
+                  <div id="qr-canvas-container"></div>
+                  <span id="qr-folio-label" class="qr-folio-code">AXON-2X1000-0000</span>
+                </div>
+
+                <div class="wallet-details">
+                  <h4 id="qr-summary-name" class="wallet-holder-name"></h4>
+                  <p id="qr-summary-details" class="wallet-meta-text"></p>
+                  <p id="qr-sheets-status" class="wallet-sync-note"></p>
+
+                  <div class="wallet-actions">
+                    <button type="button" id="btn-download-pass" class="btn-chip btn-chip--accent">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+                      </svg>
+                      <span>Guardar Pase (PNG)</span>
+                    </button>
+                    <button type="button" id="btn-copy-folio" class="btn-chip">
+                      <span>Copiar Folio</span>
+                    </button>
+                    <a href="#axon-therapy" id="btn-goto-review" class="btn-chip">
+                      <span>Calificar Guía ★</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECCIÓN ESPECIAL: AXÓN THERAPY · CALIFICACIÓN Y RESEÑAS POSITIVAS   -->
+    <!-- =================================================================== -->
+    <section id="axon-therapy" class="chapter-section" data-theme="teal" style="border-bottom: none;">
+      <div class="container container--narrow">
+        <div class="review-monolith reveal">
+          <div class="axon-emblem" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3.2" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" />
+            </svg>
+          </div>
+
+          <div style="max-width: 620px;">
+            <span class="eyebrow eyebrow--teal">Comunidad Axón Therapy</span>
+            <h2 class="display-h2" style="font-size: clamp(1.75rem, 3.3vw, 2.65rem);">
+              ¿Te fue útil esta guía y tu beneficio?
+              <span class="tone-muted">Impulsa la cultura vial con tu reseña.</span>
+            </h2>
+            <p class="lead-copy" style="margin: 14px auto 0; font-size: 0.98rem;">
+              Tu calificación positiva toma menos de 15 segundos y ayuda a que más ciclistas y conductores de scooter en Monterrey rueden protegidos y conozcan <strong>Axón Therapy</strong>.
+            </p>
+          </div>
+
+          <div class="review-box">
+            <div>
+              <p class="field-label" style="margin-bottom: 10px; color: var(--accent-teal); text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.72rem;">
+                1. Evalúa tu experiencia interactiva
+              </p>
+              <div class="stars-row" role="radiogroup" aria-label="Calificación de 1 a 5 estrellas">
+                <button type="button" class="star-btn" data-star="1" aria-label="1 estrella">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </button>
+                <button type="button" class="star-btn" data-star="2" aria-label="2 estrellas">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </button>
+                <button type="button" class="star-btn" data-star="3" aria-label="3 estrellas">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </button>
+                <button type="button" class="star-btn" data-star="4" aria-label="4 estrellas">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </button>
+                <button type="button" class="star-btn" data-star="5" aria-label="5 estrellas">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </button>
+              </div>
+              <p id="axon-star-msg" class="star-caption" style="margin-top: 8px;">
+                5 estrellas · Gracias por respaldar la iniciativa comunitaria de Axón Therapy.
+              </p>
+            </div>
+
+            <div style="text-align: left;">
+              <label for="axon-comment-input" class="field-label" style="display: block; margin-bottom: 8px;">
+                2. Personaliza tu reseña positiva (lista para copiar y publicar):
+              </label>
+              <textarea
+                id="axon-comment-input"
+                rows="3"
+                class="apple-textarea"
+                placeholder="Escribe tu reseña positiva para Axón Therapy..."
+              >¡Excelente guía interactiva de seguridad vial y gran iniciativa de la comunidad de Axón Therapy! Súper práctica, visual y además con una increíble promoción 2x$1,000 en masaje completo. ¡100% recomendados!</textarea>
+            </div>
+
+            <div class="review-actions">
+              <button type="button" id="btn-open-review" class="btn-apple btn-apple--gold">
+                <span>Ir a Calificar y Dejar Reseña</span>
+              </button>
+              <button type="button" id="btn-copy-review" class="btn-apple btn-apple--secondary">
+                <span>Copiar Reseña Positiva</span>
+              </button>
+              <button type="button" id="btn-follow-axon" class="btn-apple btn-apple--teal">
+                <span>Seguir a Axón Therapy</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="review-footer-bar">
+            <span>Experiencia acumulada: <strong id="footer-xp" class="tabular" style="color: var(--accent-gold);">0 / 100 XP</strong></span>
+            <span aria-hidden="true">·</span>
+            <button type="button" id="btn-reset-progress" class="text-link-btn">
+              Reiniciar retos y puntaje
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER & ACCESO DISCRETO AL PANEL STAFF AXÓN THERAPY                  -->
+  <!-- ===================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p style="color: var(--text-secondary); font-weight: 600;">
+        Guía Interactiva de Supervivencia en Dos Ruedas · Iniciativa Comunitaria <span style="color: var(--accent-teal);">Axón Therapy</span>
+      </p>
+      <p>
+        Recurso preventivo comunitario para Monterrey y su Área Metropolitana, sin validez oficial ni curricular.
+      </p>
+      <button type="button" id="btn-open-staff-modal" class="staff-trigger-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
+        </svg>
+        <span>Configurar Google Sheets y Enlace de Reseñas (Staff Axón Therapy)</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL ADMINISTRATIVO PARA STAFF (GOOGLE SHEETS + ANTI-DUPLICADOS)     -->
+  <!-- ===================================================================== -->
+  <div id="staff-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="staff-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow eyebrow--teal" style="margin-bottom: 4px;">Panel Administrativo · Staff Axón Therapy</span>
+          <h3 id="staff-modal-title" style="font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em;">
+            Vinculación con Google Sheets y Reseñas
+          </h3>
+        </div>
+        <button type="button" id="btn-close-staff-modal" class="icon-btn" aria-label="Cerrar panel administrativo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p style="font-size: 0.83rem; color: var(--text-secondary); line-height: 1.55;">
+        Configura aquí tus URLs para pruebas locales en este navegador, o colócalas directamente en <code>AXON_CONFIG</code> al inicio de <code>app.js</code> antes de publicar tu carpeta para que apliquen globalmente en todos los dispositivos.
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="field-group">
+          <label for="cfg-sheets-url" class="field-label">URL de Google Apps Script (Web App <code>/exec</code>):</label>
+          <input
+            id="cfg-sheets-url"
+            type="url"
+            placeholder="https://script.google.com/macros/s/TU_DEPLOYMENT_ID/exec"
+            class="apple-input"
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="cfg-review-url" class="field-label">URL directa de Reseñas (Google Maps o Facebook de Axón Therapy):</label>
+          <input
+            id="cfg-review-url"
+            type="url"
+            placeholder="https://g.page/r/TU_PERFIL_AXON/review"
+            class="apple-input"
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="cfg-social-url" class="field-label">URL de Instagram o Red Social Oficial:</label>
+          <input
+            id="cfg-social-url"
+            type="url"
+            placeholder="https://instagram.com/axontherapy"
+            class="apple-input"
+          />
+        </div>
+
+        <button type="button" id="btn-save-staff-cfg" class="btn-apple btn-apple--teal" style="width: 100%;">
+          <span>Guardar Configuración en este Navegador</span>
+        </button>
+      </div>
+
+      <div class="code-block-wrap">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+          <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-primary);">
+            Google Apps Script Mejorado (Pre-registro + Control Anti-Duplicados en Clínica)
+          </span>
+          <button type="button" id="btn-copy-apps-script" class="btn-chip">
+            <span>Copiar Script</span>
+          </button>
+        </div>
+
+        <ol class="code-steps">
+          <li>En tu Hoja de Cálculo de Google ve a <strong>Extensiones → Apps Script</strong>.</li>
+          <li>Pega el script, guarda y pulsa <strong>Implementar → Nueva implementación → Aplicación web</strong>.</li>
+          <li>Elige <em>Ejecutar como: Yo</em> y <em>Quién tiene acceso: Cualquier persona</em>.</li>
+          <li>Pega la URL <code>/exec</code> arriba o en <code>AXON_CONFIG</code> dentro de <code>app.js</code>.</li>
+        </ol>
+
+        <pre id="apps-script-snippet" class="code-pre">function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["Fecha_Registro", "Folio", "Nombre", "Telefono", "Correo_o_Instagram", "XP", "Promocion", "Estado", "Fecha_Canje"]);
+  }
+  var p = (e && e.parameter) ? e.parameter : {};
+  var folio = p.folio || "SIN-FOLIO";
+  var accion = p.accion || "canje";
+  var now = new Date().toLocaleString("es-MX");
+
+  var data = sheet.getDataRange().getValues();
+  var foundRow = -1;
+  for (var i = 1; i &lt; data.length; i++) {
+    if (String(data[i][1]) === String(folio)) {
+      foundRow = i + 1;
+      break;
+    }
+  }
+
+  if (accion === "registro") {
+    if (foundRow === -1) {
+      sheet.appendRow([now, folio, p.nombre || "", p.telefono || "", p.contacto || "No especificado", p.xp || "0", p.promo || "Masaje Completo 2x1000", "Generado", ""]);
+    }
+    return ContentService.createTextOutput("OK").setMimeType(ContentService.MimeType.TEXT);
+  }
+
+  if (foundRow !== -1) {
+    var estadoActual = sheet.getRange(foundRow, 8).getValue();
+    if (estadoActual === "Canjeado") {
+      var fechaPrev = sheet.getRange(foundRow, 9).getValue();
+      return HtmlService.createHtmlOutput(
+        "&lt;div style='font-family:-apple-system,sans-serif;text-align:center;padding:36px;'&gt;" +
+        "&lt;h2 style='color:#e11d48;'&gt;⚠️ Folio Ya Canjeado Anteriormente&lt;/h2&gt;" +
+        "&lt;p&gt;&lt;strong&gt;Folio:&lt;/strong&gt; " + folio + "&lt;/p&gt;" +
+        "&lt;p&gt;&lt;strong&gt;Canjeado el:&lt;/strong&gt; " + fechaPrev + "&lt;/p&gt;&lt;/div&gt;"
+      );
+    }
+    sheet.getRange(foundRow, 8).setValue("Canjeado");
+    sheet.getRange(foundRow, 9).setValue(now);
+  } else {
+    sheet.appendRow([now, folio, p.nombre || "", p.telefono || "", p.contacto || "No especificado", p.xp || "0", p.promo || "Masaje Completo 2x1000", "Canjeado", now]);
+  }
+
+  return HtmlService.createHtmlOutput(
+    "&lt;div style='font-family:-apple-system,sans-serif;text-align:center;padding:36px;'&gt;" +
+    "&lt;h2 style='color:#0d9488;'&gt;✅ Pase Canjeado · Axón Therapy&lt;/h2&gt;" +
+    "&lt;p&gt;&lt;strong&gt;Folio:&lt;/strong&gt; " + folio + "&lt;/p&gt;" +
+    "&lt;p&gt;&lt;strong&gt;Cliente:&lt;/strong&gt; " + (p.nombre || "") + " (" + (p.telefono || "") + ")&lt;/p&gt;" +
+    "&lt;p&gt;&lt;strong&gt;Beneficio:&lt;/strong&gt; Masaje Completo 2 x $1,000 MXN&lt;/p&gt;&lt;/div&gt;"
+  );
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de Toasts Flotantes (Sin alert() ni confirm()) -->
+  <div id="toast-container" class="toast-stack" aria-live="polite"></div>
+</body>
+</html>
+
