@@ -11,7 +11,7 @@ const PRIMARY_LINKS = [
         id: "link-whatsapp",
         name: "Agenda tu cita por WhatsApp",
         subtitle: "Atención directa con nuestro equipo",
-        url: "https://api.whatsapp.com/send/?phone=8116907946&text&type=phone_number&app_absent=0",
+        url: "https://api.whatsapp.com/send/?phone=528116907946&text&type=phone_number&app_absent=0",
         iconKey: "whatsapp",
         iconClass: "icon-whatsapp"
     },
